@@ -14,8 +14,9 @@
     f(v,t){if(this.x===null){this.x=v;this.t=t;return v}const dt=Math.max(1e-3,(t-this.t)/1000);this.t=t;
       const d=(v-this.x)/dt;this.dx+=this.al(1,dt)*(d-this.dx);const fc=this.mc+this.beta*Math.abs(this.dx);this.x+=this.al(fc,dt)*(v-this.x);return this.x}}
   const MODELO_LITE="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
-  const toque=matchMedia("(pointer:coarse)").matches,CK="atlas:cam:cpu";
-  const lembra=()=>{try{return localStorage.getItem(CK)==="1"}catch(e){return false}},guarda=()=>{try{localStorage.setItem(CK,"1")}catch(e){}};
+  const toque=matchMedia("(pointer:coarse)").matches,CK="atlas:cam:cpu2";
+  /* "usar CPU" fica guardado só por 3 dias (uma queda momentânea não condena o aparelho para sempre) */
+  const lembra=()=>{try{return Date.now()-(+localStorage.getItem(CK)||0)<3*864e5}catch(e){return false}},guarda=()=>{try{localStorage.setItem(CK,String(Date.now()))}catch(e){}};
   let pl=null,plModo="";
   /* GPU + modelo completo no computador; no tablet/celular começa com o modelo leve. Se o reconhecimento falhar, cai para CPU + leve. */
   /* Fontes, em ordem: cópia local (shared/mp, não depende de rede externa) e depois o CDN. Cada etapa tem prazo, para nunca ficar
@@ -23,7 +24,7 @@
   const FONTES=[BASE&&{n:"local",lib:BASE,full:BASE+"/pose_landmarker_full.task",lite:BASE+"/pose_landmarker_lite.task"},
     {n:"cdn",lib:MP,full:MODELO,lite:MODELO_LITE}].filter(Boolean);
   const limite=(p,ms,msg)=>{let t;return Promise.race([p,new Promise((_,rj)=>{t=setTimeout(()=>rj(new Error(msg+" demorou demais")),ms)})]).finally(()=>clearTimeout(t))};
-  let fonteUsada="";
+  let fonteUsada="";const cacheM={};
   async function carrega(forcaCpu,aviso){
     const modo=(forcaCpu||lembra())?"cpu":"gpu";forcaCpu=modo==="cpu";
     if(pl&&plModo===modo)return pl;
@@ -34,10 +35,16 @@
         aviso&&aviso("Carregando o reconhecimento de movimento ("+(f.n==="local"?"neste site":"rede")+")…");
         const {FilesetResolver,PoseLandmarker}=await limite(import(f.lib+"/vision_bundle.mjs"),20000,"A biblioteca");
         const fs=await limite(FilesetResolver.forVisionTasks(f.lib+"/wasm"),20000,"A biblioteca");
-        const mk=(d,m)=>limite(PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:m,delegate:d},runningMode:"VIDEO",numPoses:1}),d==="GPU"?15000:30000,"O modelo ("+d+")");
+        /* baixa o modelo à parte (sem prazo curto: depende da internet) e só então mede o prazo de iniciar o motor */
+        const baixa=async u=>{if(cacheM[u])return cacheM[u];aviso&&aviso("Baixando o modelo de reconhecimento (só na primeira vez)…");
+          const r=await limite(fetch(u),120000,"O download do modelo");if(!r.ok)throw new Error("modelo não encontrado ("+r.status+")");
+          return cacheM[u]=new Uint8Array(await limite(r.arrayBuffer(),120000,"O download do modelo"))};
+        const mk=async(d,m)=>{const buf=await baixa(m);aviso&&aviso("Iniciando o reconhecimento ("+d+")…");
+          return limite(PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetBuffer:buf,delegate:d},runningMode:"VIDEO",numPoses:1}),d==="GPU"?20000:40000,"Iniciar o motor "+d)};
+        const cpuM=f.lite;
         fonteUsada=f.n;
-        if(forcaCpu){pl=await mk("CPU",f.lite);plModo="cpu";return pl}
-        try{pl=await mk("GPU",toque?f.lite:f.full);plModo="gpu"}catch(e){pl=await mk("CPU",f.lite);plModo="cpu";guarda()}
+        if(forcaCpu){pl=await mk("CPU",cpuM);plModo="cpu";return pl}
+        try{pl=await mk("GPU",toque?f.lite:f.full);plModo="gpu"}catch(e){pl=await mk("CPU",cpuM);plModo="cpu";guarda()}
         return pl;
       }catch(e){erro=e;pl=null}
     }
@@ -80,7 +87,7 @@
     const st=document.createElement("p");st.className="cam-st";st.setAttribute("aria-live","polite");st.hidden=true;area.appendChild(st);
     const inf=document.createElement("p");inf.className="cam-info";inf.hidden=true;area.appendChild(inf);
     const tm=document.createElement("div");tm.className="cam-tempo";tm.hidden=true;tm.innerHTML="<i></i>";area.appendChild(tm);
-    let lento=0,fN=0,fT=0,ativo=false,stream=null,video=null,box=null,cv=null,raf=0,ultT=-1,ultA=0,suave=null,seg=0,fora=0,ultS=0,lado="d",okSeg=0;
+    let aquece=0,lento=0,fN=0,fT=0,ativo=false,stream=null,video=null,box=null,cv=null,raf=0,ultT=-1,ultA=0,suave=null,seg=0,fora=0,ultS=0,lado="d",okSeg=0;
     const alvoSeg=30;
     bt.addEventListener("click",()=>{
       if(ativo){parar();return}
@@ -95,7 +102,7 @@
     async function inicia(){
       st.hidden=false;st.textContent="Carregando o reconhecimento de movimento (só na primeira vez)…";
       try{
-        try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:320},height:{ideal:240},frameRate:{ideal:30}},audio:false})}
+        try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}},audio:false})}
         catch(e){throw Object.assign(new Error(e&&e.message||String(e)),{cam:true,name:e&&e.name})}
         await carrega(false,m=>{st.textContent=m});
       }catch(e){
@@ -107,7 +114,7 @@
       box=document.createElement("div");box.className="cam-box";cv=document.createElement("canvas");cv.width=160;cv.height=120;box.append(video,cv);
       (o.stage.querySelector(".v3-stage")||o.stage).appendChild(box);
       await video.play().catch(()=>{});
-      reinic=false;semImg=0;falhas=0;semPessoa=0;zeraFiltros();fN=0;fT=0;ativo=true;suave=null;seg=0;okSeg=0;fora=0;ultS=performance.now();o.camera&&o.camera(180);o.leve&&o.leve(true);
+      reinic=false;semImg=0;falhas=0;semPessoa=0;zeraFiltros();fN=0;fT=0;aquece=0;ativo=true;suave=null;seg=0;okSeg=0;fora=0;ultS=performance.now();o.camera&&o.camera(180);o.leve&&o.leve(true);
       bt.hidden=false;bt.textContent="⏹ Parar a câmera";tm.hidden=false;
       st.textContent="Procurando você… afaste-se até aparecer o corpo todo.";
       loop();
@@ -126,7 +133,7 @@
       if(!video.videoWidth){if(!semImg)semImg=agora;if(agora-semImg>3500)st.textContent="A câmera abriu mas não enviou imagem. Feche outros apps que usam a câmera e tente de novo.";return}
       semImg=0;
       try{r=pl.detectForVideo(video,agora);falhas=0}catch(e){if(++falhas>=3)reinicia("falhou");return}
-      fN++;if(!fT)fT=agora;if(agora-fT>2000){inf.hidden=false;inf.textContent="motor "+plModo.toUpperCase()+" · "+(fonteUsada==="local"?"local":"rede")+" · "+Math.round(fN*1000/(agora-fT))+" quadros/s";const fps=fN*1000/(agora-fT);if(plModo==="gpu"&&fps<6){if(++lento>=2)reinicia("lento")}else lento=0;fN=0;fT=agora}
+      fN++;if(!fT)fT=agora;if(agora-fT>2000){inf.hidden=false;inf.textContent="motor "+plModo.toUpperCase()+" · "+(fonteUsada==="local"?"local":"rede")+" · "+Math.round(fN*1000/(agora-fT))+" quadros/s · vídeo "+video.videoWidth+"×"+video.videoHeight;const fps=fN*1000/(agora-fT);if(++aquece>2&&plModo==="gpu"&&fps<4){if(++lento>=3)reinicia("lento")}else lento=0;fN=0;fT=agora}
       const g=cv.getContext("2d");g.clearRect(0,0,cv.width,cv.height);
       const w0=r.worldLandmarks&&r.worldLandmarks[0],n=r.landmarks&&r.landmarks[0];
       if(!w0||!n){if(!semPessoa)semPessoa=agora;
