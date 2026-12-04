@@ -35,7 +35,7 @@ function ik(S, T, L1, L2, pole) {
 
 export function criaPose(env) {
   const lado = env.lado || "r", PERNA = env.modo === "perna";
-  let rig = null, cur = null, cur2 = null, raf = 0;
+  let rig = null, cur = null, cur2 = null, raf = 0, rapido = false, nCont = 0;
   const setas = new THREE.Group(); setas.name = "setas"; (env.corpo || env.scene).add(setas);
 
   /* ---------- montagem: articulações e pesos dos músculos ---------- */
@@ -186,8 +186,10 @@ export function criaPose(env) {
     else Object.assign(anc, {ombro: S2, cotovelo: E2, punho: W2, mao: W2.clone().add(W2.clone().sub(E2).normalize().multiplyScalar(0.08)), antebraco: E2.clone().lerp(W2, 0.5),
       braco: S2.clone().lerp(E2, 0.5), pescoco: tr(Mt, rig.Ph), cabeca: tr(Mh, rig.Ph.clone().add(new THREE.Vector3(0, 0.12, 0.01))),
       topo_cabeca: tr(Mh, rig.Ph.clone().add(new THREE.Vector3(0, 0.25, 0.01))), pelve: tr(Mt, rig.Pt), tronco: tr(Mt, rig.Pt.clone().lerp(rig.Ph, 0.5))});
+    nCont++;
     rig.ms.forEach((r) => {
       if (!r.mov) return;
+      if (rapido && !r.m.visible) return;   // modo ao vivo (câmera): não deforma o que está escondido
       const arr = r.m.geometry.attributes.position.array, n = r.base.length / 3, base = r.base;
       const A = Ms.map((M) => r.inv.clone().multiply(M).multiply(r.W).elements);
       const AL = [0, 1, 2, 3, 4, 5].map((s) => s < 3 ? A[s] : M2 ? espelha(r.inv.clone().multiply(M2[s]).multiply(r.W).elements) : A[1]);   // lado oposto: membro espelhado ou preso ao tronco
@@ -204,7 +206,7 @@ export function criaPose(env) {
           arr[i * 3] = ox; arr[i * 3 + 1] = oy; arr[i * 3 + 2] = oz;
         }
       }
-      if (r.idx0) {   // pele: descarta triângulos muito esticados pela pose
+      if (r.idx0 && (!rapido || nCont % 4 === 0)) {   // pele: descarta triângulos muito esticados pela pose
         const ix = r.idx0, e0 = r.e0, keep = new Uint32Array(ix.length); let k = 0;
         const L = (a, b) => Math.hypot(arr[a * 3] - arr[b * 3], arr[a * 3 + 1] - arr[b * 3 + 1], arr[a * 3 + 2] - arr[b * 3 + 2]);
         for (let t = 0; t < ix.length; t += 3) {
@@ -214,7 +216,7 @@ export function criaPose(env) {
         }
         r.m.geometry.setIndex(new THREE.BufferAttribute(keep.slice(0, k), 1));
       }
-      r.m.geometry.attributes.position.needsUpdate = true; r.m.geometry.computeVertexNormals();
+      r.m.geometry.attributes.position.needsUpdate = true; if (!rapido || nCont % 3 === 0) r.m.geometry.computeVertexNormals();
       if (final) { r.m.geometry.computeBoundingSphere(); r.m.geometry.computeBoundingBox(); }
     });
     cur = p; cur2 = p2 || null; env.marca();
@@ -281,6 +283,6 @@ export function criaPose(env) {
     const fim = () => { rig.ms.forEach((r) => { if (!r.mov) return; r.m.geometry.attributes.position.array.set(r.base); r.m.geometry.attributes.position.needsUpdate = true; r.m.geometry.computeVertexNormals(); r.m.geometry.computeBoundingSphere(); r.m.geometry.computeBoundingBox(); }); cur = null; desenhaSetas([]); };
     setTimeout(fim, (ms || 0) + 60);
   }
-  return {para, volta, adicionaPele, progresso, quadrilY: () => (rig ? rig.S.y : 0.9), ancoras: () => Object.fromEntries(Object.entries(anc).map(([k, v]) => [k, v.toArray()])), pronto: () => !!rig, atual: () => cur,
+  return {para, volta, adicionaPele, progresso, setRapido: (v) => { rapido = !!v; }, quadrilY: () => (rig ? rig.S.y : 0.9), ancoras: () => Object.fromEntries(Object.entries(anc).map(([k, v]) => [k, v.toArray()])), pronto: () => !!rig, atual: () => cur,
     cai: () => { cancelAnimationFrame(raf); setas.parent && setas.parent.remove(setas); }};
 }

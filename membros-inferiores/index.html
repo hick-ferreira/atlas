@@ -1366,7 +1366,7 @@ function mvInicia(){if(MV)return;MV=Movimentos.monta({host:$("#poseRows"),modo:"
   CAM.mostra(false);$("#poseSay").textContent=texto;poseAtiva=null;$("#poseSteps").hidden=true;$("#poseReset").hidden=!algum}})}
 $("#poseReset").addEventListener("click",()=>{CAM.parar(true);CAM.mostra(false);poseAlvo=null;camSl=false;v3d.poseReset();MV&&MV.zera();$("#poseSay").textContent="";$("#poseSteps").hidden=true;$("#poseReset").hidden=true;poseAtiva=null;document.querySelectorAll("[data-pose]").forEach(b=>b.textContent="Ver o alongamento no modelo")});
 let poseAlvo=null;
-const CAM=Camera.monta({host:$("#camHost"),stage:$("#v3stage"),modo:"perna",alvo:()=>poseAlvo,pose:sp=>v3d.pose(sp,{anima:false,manter:true}),camera:az=>v3d.camera({az,el:4,alvo:[0,0.95,0],altura:2.1}),progresso:()=>v3d.progresso(),restaura:()=>{if(poseAlvo){v3d.pose(poseAlvo,{ms:700,alvo:true});v3d.camera(poseAlvo.cam)}}});
+const CAM=Camera.monta({host:$("#camHost"),stage:$("#v3stage"),modo:"perna",alvo:()=>poseAlvo,pose:sp=>v3d.pose(sp,{anima:false,manter:true}),camera:az=>v3d.camera({az,el:4,alvo:[0,0.95,0],altura:2.1}),progresso:()=>v3d.progresso(),leve:on=>{v3d.rapido(on);const c=document.querySelector('[data-o=pele]');if(!c||!matchMedia('(pointer:coarse)').matches)return;if(on){window._peleAntes=c.checked;if(c.checked){c.checked=false;c.dispatchEvent(new Event('input',{bubbles:true}))}}else if(window._peleAntes){c.checked=true;c.dispatchEvent(new Event('input',{bubbles:true}));window._peleAntes=false}},restaura:()=>{if(poseAlvo){v3d.pose(poseAlvo,{ms:700,alvo:true});v3d.camera(poseAlvo.cam)}}});
 CAM.mostra(false);
 mvInicia();
 window.poseAlongar=poseAlongar;

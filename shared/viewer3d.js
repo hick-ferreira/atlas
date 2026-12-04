@@ -652,6 +652,7 @@ export function mount3D(o){
   const getPoser=()=>poser||(poser=criaPose({scene,corpo,entries,lado:side.slice(1),modo:o.poseModo,marca:()=>{dirty=true;atualizaAlong()}}),peleMalhas.forEach(m=>poser.adicionaPele(m)),poser);
   const api={
     pose(spec,opt){if(!loaded)return false;const ms=opt&&opt.anima===false?0:(opt&&opt.ms)||700;const ok=getPoser().para(spec,ms);if(ok){poseMs=ms;postura(spec);alvoSpec=opt&&opt.alvo?spec:opt&&opt.manter?alvoSpec:null;posed=true;pinBox.innerHTML="";pinEls.length=0}return ok},
+    rapido(v){poser&&poser.setRapido(v)},
     progresso(){return posed&&poser&&alvoSpec?poser.progresso(alvoSpec):null},
     poseReset(){if(!poser)return;alvoSpec=null;poser.volta(500);postura(null);posed=false;dirty=true;montaPins();atualizaAlong()},
     camera(c){if(!loaded)return;if(c.auto){setTimeout(()=>enquadra(c),poseMs+120);return}const az=THREE.MathUtils.degToRad(c.az||0),el=THREE.MathUtils.degToRad(c.el??4),t=new THREE.Vector3(...(c.alvo||[0,1.3,0])),d=(c.altura||1)/2/Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*1.0;

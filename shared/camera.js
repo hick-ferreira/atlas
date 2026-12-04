@@ -13,10 +13,12 @@
     f(v,t){if(this.x===null){this.x=v;this.t=t;return v}const dt=Math.max(1e-3,(t-this.t)/1000);this.t=t;
       const d=(v-this.x)/dt;this.dx+=this.al(1,dt)*(d-this.dx);const fc=this.mc+this.beta*Math.abs(this.dx);this.x+=this.al(fc,dt)*(v-this.x);return this.x}}
   const MODELO_LITE="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
+  const toque=matchMedia("(pointer:coarse)").matches,CK="atlas:cam:cpu";
+  const lembra=()=>{try{return localStorage.getItem(CK)==="1"}catch(e){return false}},guarda=()=>{try{localStorage.setItem(CK,"1")}catch(e){}};
   let pl=null,plModo="";
   /* GPU + modelo completo no computador; no tablet/celular começa com o modelo leve. Se o reconhecimento falhar, cai para CPU + leve. */
   async function carrega(forcaCpu){
-    const toque=matchMedia("(pointer:coarse)").matches,modo=forcaCpu?"cpu":"gpu";
+    const modo=(forcaCpu||lembra())?"cpu":"gpu";forcaCpu=modo==="cpu";
     if(pl&&plModo===modo)return pl;
     if(pl){try{pl.close()}catch(e){}pl=null}
     const {FilesetResolver,PoseLandmarker}=await import(MP+"/vision_bundle.mjs"),fs=await FilesetResolver.forVisionTasks(MP+"/wasm");
@@ -75,7 +77,7 @@
     async function inicia(){
       st.hidden=false;st.textContent="Carregando o reconhecimento de movimento (só na primeira vez)…";
       try{
-        stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false});
+        stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:320},height:{ideal:240},frameRate:{ideal:30}},audio:false});
         await carrega();
       }catch(e){
         st.textContent=e&&e.name==="NotAllowedError"?"A câmera foi bloqueada. Libere nas permissões do navegador para usar.":"Não consegui iniciar a câmera ("+(e&&e.message||e)+").";
@@ -86,7 +88,7 @@
       box=document.createElement("div");box.className="cam-box";cv=document.createElement("canvas");cv.width=160;cv.height=120;box.append(video,cv);
       (o.stage.querySelector(".v3-stage")||o.stage).appendChild(box);
       await video.play().catch(()=>{});
-      reinic=false;semImg=0;falhas=0;semPessoa=0;zeraFiltros();ativo=true;suave=null;seg=0;okSeg=0;fora=0;ultS=performance.now();o.camera&&o.camera(180);
+      reinic=false;semImg=0;falhas=0;semPessoa=0;zeraFiltros();ativo=true;suave=null;seg=0;okSeg=0;fora=0;ultS=performance.now();o.camera&&o.camera(180);o.leve&&o.leve(true);
       bt.hidden=false;bt.textContent="⏹ Parar a câmera";tm.hidden=false;
       st.textContent="Procurando você… afaste-se até aparecer o corpo todo.";
       loop();
@@ -95,7 +97,7 @@
     const perfil=a=>{const l=a.braco||a.perna;return !!l&&Math.abs(l.d1?l.d1[2]:0)>.35};
     const USADOS=[11,12,13,14,15,16,23,24,25,26,27,28];
     let semImg=0,falhas=0,semPessoa=0,reinic=false;
-    async function reinicia(){if(reinic||plModo==='cpu')return;reinic=true;st.textContent='Trocando para o modo compatível com o seu aparelho…';try{await carrega(true)}catch(e){st.textContent='Este aparelho não conseguiu rodar o reconhecimento de movimento ('+(e&&e.message||e)+').'}}
+    async function reinicia(){if(reinic||plModo==='cpu')return;reinic=true;st.textContent='Trocando para o modo compatível com o seu aparelho…';try{await carrega(true);guarda()}catch(e){st.textContent='Este aparelho não conseguiu rodar o reconhecimento de movimento ('+(e&&e.message||e)+').'}}
     let euro=null,ultimo=null,calib=[],pitch=0,pronto=false,pS=null;
     const zeraFiltros=()=>{euro={};ultimo={};USADOS.forEach(i=>{euro[i]=[new Euro(),new Euro(),new Euro()]});calib=[];pitch=0;pronto=false;pS=null};
     function loop(){
@@ -108,7 +110,7 @@
       const g=cv.getContext("2d");g.clearRect(0,0,cv.width,cv.height);
       const w0=r.worldLandmarks&&r.worldLandmarks[0],n=r.landmarks&&r.landmarks[0];
       if(!w0||!n){if(!semPessoa)semPessoa=agora;
-        if(plModo!=="cpu"&&agora-semPessoa>6000)reinicia("sem detecção");
+        if(plModo!=="cpu"&&agora-semPessoa>4000)reinicia("sem detecção");
         st.textContent="Não vejo você. Fique de frente e com o corpo inteiro na imagem."+(reinic?" (modo compatível ativado)":"");return}
       semPessoa=0;
       /* pontos filtrados; os pouco visíveis (mão atrás das costas, braço cruzado) mantêm o último valor bom */
@@ -119,7 +121,7 @@
       g.lineWidth=3;
       [[11,13],[13,15],[12,14],[14,16],[11,12],[23,24],[11,23],[12,24],[23,25],[25,27],[24,26],[26,28]].forEach(([a,b])=>{
         g.strokeStyle=Math.min(vis[a]??1,vis[b]??1)>=.25?"#4cd07d":"#ff6b6b";g.beginPath();g.moveTo(n[a].x*160,n[a].y*120);g.lineTo(n[b].x*160,n[b].y*120);g.stroke()});
-      if(agora-ultA<66)return;ultA=agora;
+      if(agora-ultA<(plModo==="cpu"||toque?110:66))return;ultA=agora;
       const alvo=o.alvo();if(!alvo)return;
       const perna=o.modo==="perna",ids={d:perna?[24,26,28]:[12,14,16],e:perna?[23,25,27]:[11,13,15]};
       const visL=l=>Math.min(...ids[l].map(i=>vis[i]));
@@ -128,8 +130,8 @@
       if(!pronto){
         const tr=[(w[11].x+w[12].x)/2-(w[23].x+w[24].x)/2,-((w[11].y+w[12].y)/2-(w[23].y+w[24].y)/2),-((w[11].z+w[12].z)/2-(w[23].z+w[24].z)/2)];
         calib.push(Math.atan2(tr[2],tr[1]));
-        st.textContent=`Calibrando… fique em pé, reto, com os braços ao lado do corpo (${Math.round(Math.min(100,calib.length/12*100))}%)`+(perfil(alvo)?" Depois, vire de lado para a câmera.":"");
-        if(calib.length>=12){calib.sort((a,b)=>a-b);pitch=calib[Math.floor(calib.length/2)];pronto=true;ultS=agora}
+        st.textContent=`Calibrando… fique em pé, reto, com os braços ao lado do corpo (${Math.round(Math.min(100,calib.length/8*100))}%)`+(perfil(alvo)?" Depois, vire de lado para a câmera.":"");
+        if(calib.length>=8){calib.sort((a,b)=>a-b);pitch=calib[Math.floor(calib.length/2)];pronto=true;ultS=agora}
         return;
       }
       const A=especDe(w,o.modo,"d",alvo,pitch),B=especDe(w,o.modo,"e",alvo,pitch);
@@ -151,7 +153,7 @@
       if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
       box&&box.remove();box=video=cv=null;
       bt.textContent="📷 Praticar com a câmera (o modelo copia você)";bt.hidden=false;st.hidden=true;tm.hidden=true;
-      if(!sem&&o.restaura)o.restaura();o.aoParar&&o.aoParar();
+      o.leve&&o.leve(false);if(!sem&&o.restaura)o.restaura();o.aoParar&&o.aoParar();
     }
     return {parar,suporta:sp=>!!sp&&!sp.postura&&!sp.perna2&&!sp.braco2,mostra(v){area.hidden=!v;if(!v)parar(true)},ativo:()=>ativo,_especDe:especDe};
   }
