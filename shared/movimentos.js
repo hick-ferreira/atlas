@@ -17,7 +17,7 @@
     ["co","Cotovelo","Flexão","",150,0,"Dobrar o cotovelo."],
     ["pr","Antebraço","Pronação","Supinação",80,80,"Palma para baixo ↔ palma para cima (o modelo começa em supinação, como na posição anatômica)."]];
   const LEG=[
-    ["fl","Quadril","Flexão","Extensão",120,30,"Levantar a coxa à frente ↔ levá-la para trás."],
+    ["fl","Quadril","Flexão","Extensão",120,20,"Levantar a coxa à frente ↔ levá-la para trás."],
     ["ab","Quadril","Abdução","Adução",45,30,"Abrir a perna de lado ↔ trazê-la para o centro."],
     ["rt","Quadril","Rotação externa","Rotação interna",45,45,"Medida com o joelho a 90°: na rotação externa o pé vai para dentro; na rotação interna, para fora (a coxa gira no sentido contrário ao do pé)."],
     ["jo","Joelho","Flexão","",135,0,"Dobrar o joelho (calcanhar em direção ao glúteo)."]];
