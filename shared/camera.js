@@ -12,13 +12,18 @@
     al(fc,dt){const r=2*Math.PI*fc*dt;return r/(r+1)}
     f(v,t){if(this.x===null){this.x=v;this.t=t;return v}const dt=Math.max(1e-3,(t-this.t)/1000);this.t=t;
       const d=(v-this.x)/dt;this.dx+=this.al(1,dt)*(d-this.dx);const fc=this.mc+this.beta*Math.abs(this.dx);this.x+=this.al(fc,dt)*(v-this.x);return this.x}}
-  let pl=null;
-  async function carrega(){
-    if(pl)return pl;
+  const MODELO_LITE="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
+  let pl=null,plModo="";
+  /* GPU + modelo completo no computador; no tablet/celular começa com o modelo leve. Se o reconhecimento falhar, cai para CPU + leve. */
+  async function carrega(forcaCpu){
+    const toque=matchMedia("(pointer:coarse)").matches,modo=forcaCpu?"cpu":"gpu";
+    if(pl&&plModo===modo)return pl;
+    if(pl){try{pl.close()}catch(e){}pl=null}
     const {FilesetResolver,PoseLandmarker}=await import(MP+"/vision_bundle.mjs"),fs=await FilesetResolver.forVisionTasks(MP+"/wasm");
-    const mk=d=>PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODELO,delegate:d},runningMode:"VIDEO",numPoses:1});
-    try{pl=await mk("GPU")}catch(e){pl=await mk("CPU")}
-    return pl;
+    const mk=(d,m)=>PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:m,delegate:d},runningMode:"VIDEO",numPoses:1});
+    if(forcaCpu)pl=await mk("CPU",MODELO_LITE);
+    else{try{pl=await mk("GPU",toque?MODELO_LITE:MODELO)}catch(e){pl=await mk("CPU",MODELO_LITE);plModo="cpu";return pl}}
+    plModo=modo;return pl;
   }
   /* Spec do modelo a partir dos pontos 3D (w) do lado escolhido ("d" direito, "e" esquerdo, espelhado para o membro direito do modelo). */
   function especDe(w,modo,lado,alvo,pitch){
@@ -77,10 +82,11 @@
         if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
         bt.hidden=false;return;
       }
-      video=document.createElement("video");video.playsInline=true;video.muted=true;video.srcObject=stream;await video.play().catch(()=>{});
+      video=document.createElement("video");video.setAttribute("playsinline","");video.setAttribute("autoplay","");video.playsInline=true;video.muted=true;video.srcObject=stream;
       box=document.createElement("div");box.className="cam-box";cv=document.createElement("canvas");cv.width=160;cv.height=120;box.append(video,cv);
       (o.stage.querySelector(".v3-stage")||o.stage).appendChild(box);
-      zeraFiltros();ativo=true;suave=null;seg=0;okSeg=0;fora=0;ultS=performance.now();o.camera&&o.camera(180);
+      await video.play().catch(()=>{});
+      reinic=false;semImg=0;falhas=0;semPessoa=0;zeraFiltros();ativo=true;suave=null;seg=0;okSeg=0;fora=0;ultS=performance.now();o.camera&&o.camera(180);
       bt.hidden=false;bt.textContent="⏹ Parar a câmera";tm.hidden=false;
       st.textContent="Procurando você… afaste-se até aparecer o corpo todo.";
       loop();
@@ -88,16 +94,23 @@
     /* alongamentos com o braço/perna para a frente ou para trás são vistos melhor de lado */
     const perfil=a=>{const l=a.braco||a.perna;return !!l&&Math.abs(l.d1?l.d1[2]:0)>.35};
     const USADOS=[11,12,13,14,15,16,23,24,25,26,27,28];
+    let semImg=0,falhas=0,semPessoa=0,reinic=false;
+    async function reinicia(){if(reinic||plModo==='cpu')return;reinic=true;st.textContent='Trocando para o modo compatível com o seu aparelho…';try{await carrega(true)}catch(e){st.textContent='Este aparelho não conseguiu rodar o reconhecimento de movimento ('+(e&&e.message||e)+').'}}
     let euro=null,ultimo=null,calib=[],pitch=0,pronto=false,pS=null;
     const zeraFiltros=()=>{euro={};ultimo={};USADOS.forEach(i=>{euro[i]=[new Euro(),new Euro(),new Euro()]});calib=[];pitch=0;pronto=false;pS=null};
     function loop(){
       if(!ativo)return;raf=requestAnimationFrame(loop);
       if(!video||video.readyState<2||video.currentTime===ultT)return;ultT=video.currentTime;
       const agora=performance.now();let r;
-      try{r=pl.detectForVideo(video,agora)}catch(e){return}
+      if(!video.videoWidth){if(!semImg)semImg=agora;if(agora-semImg>3500)st.textContent="A câmera abriu mas não enviou imagem. Feche outros apps que usam a câmera e tente de novo.";return}
+      semImg=0;
+      try{r=pl.detectForVideo(video,agora);falhas=0}catch(e){if(++falhas>=3)reinicia("falhou");return}
       const g=cv.getContext("2d");g.clearRect(0,0,cv.width,cv.height);
       const w0=r.worldLandmarks&&r.worldLandmarks[0],n=r.landmarks&&r.landmarks[0];
-      if(!w0||!n){st.textContent="Não vejo você. Fique de frente e com o corpo inteiro na imagem.";return}
+      if(!w0||!n){if(!semPessoa)semPessoa=agora;
+        if(plModo!=="cpu"&&agora-semPessoa>6000)reinicia("sem detecção");
+        st.textContent="Não vejo você. Fique de frente e com o corpo inteiro na imagem."+(reinic?" (modo compatível ativado)":"");return}
+      semPessoa=0;
       /* pontos filtrados; os pouco visíveis (mão atrás das costas, braço cruzado) mantêm o último valor bom */
       const w=[],vis={};let soma=0;
       USADOS.forEach(i=>{const v=n[i].visibility??1;vis[i]=v;soma+=v;
