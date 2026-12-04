@@ -4,6 +4,7 @@
    Camera.monta({host, stage, camera(az), modo:"braco"|"perna", alvo(), pose(spec), progresso(), restaura(), aoParar()}) → {parar(), suporta(spec)}.
    Coordenadas: mundo do MediaPipe (x → esquerda da pessoa, y ↓, z ← para longe da câmera) vira o mundo do modelo (x+ esquerda, y+ cima, z+ frente). */
 (function(){
+  const BASE=(()=>{try{return new URL("mp",document.currentScript.src).href}catch(e){return null}})();
   const MP="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
   const MODELO="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task";
   const DEG=180/Math.PI,nrm=v=>{const n=Math.hypot(v[0],v[1],v[2])||1;return v.map(x=>x/n)},sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
@@ -17,15 +18,30 @@
   const lembra=()=>{try{return localStorage.getItem(CK)==="1"}catch(e){return false}},guarda=()=>{try{localStorage.setItem(CK,"1")}catch(e){}};
   let pl=null,plModo="";
   /* GPU + modelo completo no computador; no tablet/celular começa com o modelo leve. Se o reconhecimento falhar, cai para CPU + leve. */
-  async function carrega(forcaCpu){
+  /* Fontes, em ordem: cópia local (shared/mp, não depende de rede externa) e depois o CDN. Cada etapa tem prazo, para nunca ficar
+     "Carregando…" para sempre: se a GPU travar, cai para CPU; se uma fonte falhar, tenta a outra. */
+  const FONTES=[BASE&&{n:"local",lib:BASE,full:BASE+"/pose_landmarker_full.task",lite:BASE+"/pose_landmarker_lite.task"},
+    {n:"cdn",lib:MP,full:MODELO,lite:MODELO_LITE}].filter(Boolean);
+  const limite=(p,ms,msg)=>{let t;return Promise.race([p,new Promise((_,rj)=>{t=setTimeout(()=>rj(new Error(msg+" demorou demais")),ms)})]).finally(()=>clearTimeout(t))};
+  let fonteUsada="";
+  async function carrega(forcaCpu,aviso){
     const modo=(forcaCpu||lembra())?"cpu":"gpu";forcaCpu=modo==="cpu";
     if(pl&&plModo===modo)return pl;
     if(pl){try{pl.close()}catch(e){}pl=null}
-    const {FilesetResolver,PoseLandmarker}=await import(MP+"/vision_bundle.mjs"),fs=await FilesetResolver.forVisionTasks(MP+"/wasm");
-    const mk=(d,m)=>PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:m,delegate:d},runningMode:"VIDEO",numPoses:1});
-    if(forcaCpu)pl=await mk("CPU",MODELO_LITE);
-    else{try{pl=await mk("GPU",toque?MODELO_LITE:MODELO)}catch(e){pl=await mk("CPU",MODELO_LITE);plModo="cpu";return pl}}
-    plModo=modo;return pl;
+    let erro;
+    for(const f of FONTES){
+      try{
+        aviso&&aviso("Carregando o reconhecimento de movimento ("+(f.n==="local"?"neste site":"rede")+")…");
+        const {FilesetResolver,PoseLandmarker}=await limite(import(f.lib+"/vision_bundle.mjs"),20000,"A biblioteca");
+        const fs=await limite(FilesetResolver.forVisionTasks(f.lib+"/wasm"),20000,"A biblioteca");
+        const mk=(d,m)=>limite(PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:m,delegate:d},runningMode:"VIDEO",numPoses:1}),d==="GPU"?15000:30000,"O modelo ("+d+")");
+        fonteUsada=f.n;
+        if(forcaCpu){pl=await mk("CPU",f.lite);plModo="cpu";return pl}
+        try{pl=await mk("GPU",toque?f.lite:f.full);plModo="gpu"}catch(e){pl=await mk("CPU",f.lite);plModo="cpu";guarda()}
+        return pl;
+      }catch(e){erro=e;pl=null}
+    }
+    throw erro;
   }
   /* Spec do modelo a partir dos pontos 3D (w) do lado escolhido ("d" direito, "e" esquerdo, espelhado para o membro direito do modelo). */
   function especDe(w,modo,lado,alvo,pitch){
@@ -55,14 +71,16 @@
 .cam-aviso button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cam-box{position:absolute;right:10px;bottom:92px;z-index:6;width:132px;border-radius:12px;overflow:hidden;border:2px solid var(--line);background:#000;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 .cam-box video,.cam-box canvas{display:block;width:100%;transform:scaleX(-1)}.cam-box canvas{position:absolute;inset:0;height:100%}
+.cam-info{margin:0;font-size:.72rem;opacity:.65;font-variant-numeric:tabular-nums}
 .cam-st{margin:0;font-weight:700;font-size:.95rem;min-height:1.4em}
 .cam-tempo{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.cam-tempo i{display:block;height:100%;width:0;background:var(--ok,#4cd07d);transition:width .25s}`;
     document.head.appendChild(css);
     const area=document.createElement("div");area.style.cssText="display:grid;gap:8px";o.host.appendChild(area);
     const bt=document.createElement("button");bt.type="button";bt.className="cam-bt";bt.textContent="📷 Praticar com a câmera (o modelo copia você)";area.appendChild(bt);
     const st=document.createElement("p");st.className="cam-st";st.setAttribute("aria-live","polite");st.hidden=true;area.appendChild(st);
+    const inf=document.createElement("p");inf.className="cam-info";inf.hidden=true;area.appendChild(inf);
     const tm=document.createElement("div");tm.className="cam-tempo";tm.hidden=true;tm.innerHTML="<i></i>";area.appendChild(tm);
-    let ativo=false,stream=null,video=null,box=null,cv=null,raf=0,ultT=-1,ultA=0,suave=null,seg=0,fora=0,ultS=0,lado="d",okSeg=0;
+    let lento=0,fN=0,fT=0,ativo=false,stream=null,video=null,box=null,cv=null,raf=0,ultT=-1,ultA=0,suave=null,seg=0,fora=0,ultS=0,lado="d",okSeg=0;
     const alvoSeg=30;
     bt.addEventListener("click",()=>{
       if(ativo){parar();return}
@@ -77,10 +95,11 @@
     async function inicia(){
       st.hidden=false;st.textContent="Carregando o reconhecimento de movimento (só na primeira vez)…";
       try{
-        stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:320},height:{ideal:240},frameRate:{ideal:30}},audio:false});
-        await carrega();
+        try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:320},height:{ideal:240},frameRate:{ideal:30}},audio:false})}
+        catch(e){throw Object.assign(new Error(e&&e.message||String(e)),{cam:true,name:e&&e.name})}
+        await carrega(false,m=>{st.textContent=m});
       }catch(e){
-        st.textContent=e&&e.name==="NotAllowedError"?"A câmera foi bloqueada. Libere nas permissões do navegador para usar.":"Não consegui iniciar a câmera ("+(e&&e.message||e)+").";
+        st.textContent=e&&e.cam?(e.name==="NotAllowedError"?"A câmera foi bloqueada. Libere nas permissões do navegador para usar.":e.name==="NotFoundError"?"Não encontrei uma câmera neste aparelho.":"Não consegui abrir a câmera ("+e.message+")."):"Não consegui carregar o reconhecimento de movimento ("+(e&&e.message||e)+"). Verifique a internet e toque de novo em “Praticar com a câmera”.";
         if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
         bt.hidden=false;return;
       }
@@ -88,7 +107,7 @@
       box=document.createElement("div");box.className="cam-box";cv=document.createElement("canvas");cv.width=160;cv.height=120;box.append(video,cv);
       (o.stage.querySelector(".v3-stage")||o.stage).appendChild(box);
       await video.play().catch(()=>{});
-      reinic=false;semImg=0;falhas=0;semPessoa=0;zeraFiltros();ativo=true;suave=null;seg=0;okSeg=0;fora=0;ultS=performance.now();o.camera&&o.camera(180);o.leve&&o.leve(true);
+      reinic=false;semImg=0;falhas=0;semPessoa=0;zeraFiltros();fN=0;fT=0;ativo=true;suave=null;seg=0;okSeg=0;fora=0;ultS=performance.now();o.camera&&o.camera(180);o.leve&&o.leve(true);
       bt.hidden=false;bt.textContent="⏹ Parar a câmera";tm.hidden=false;
       st.textContent="Procurando você… afaste-se até aparecer o corpo todo.";
       loop();
@@ -97,7 +116,7 @@
     const perfil=a=>{const l=a.braco||a.perna;return !!l&&Math.abs(l.d1?l.d1[2]:0)>.35};
     const USADOS=[11,12,13,14,15,16,23,24,25,26,27,28];
     let semImg=0,falhas=0,semPessoa=0,reinic=false;
-    async function reinicia(){if(reinic||plModo==='cpu')return;reinic=true;st.textContent='Trocando para o modo compatível com o seu aparelho…';try{await carrega(true);guarda()}catch(e){st.textContent='Este aparelho não conseguiu rodar o reconhecimento de movimento ('+(e&&e.message||e)+').'}}
+    async function reinicia(){if(reinic||plModo==='cpu')return;reinic=true;lento=0;st.textContent='Trocando para o modo compatível com o seu aparelho…';try{await carrega(true,m=>{st.textContent=m});guarda()}catch(e){st.textContent='Este aparelho não conseguiu rodar o reconhecimento de movimento ('+(e&&e.message||e)+').'}}
     let euro=null,ultimo=null,calib=[],pitch=0,pronto=false,pS=null;
     const zeraFiltros=()=>{euro={};ultimo={};USADOS.forEach(i=>{euro[i]=[new Euro(),new Euro(),new Euro()]});calib=[];pitch=0;pronto=false;pS=null};
     function loop(){
@@ -107,6 +126,7 @@
       if(!video.videoWidth){if(!semImg)semImg=agora;if(agora-semImg>3500)st.textContent="A câmera abriu mas não enviou imagem. Feche outros apps que usam a câmera e tente de novo.";return}
       semImg=0;
       try{r=pl.detectForVideo(video,agora);falhas=0}catch(e){if(++falhas>=3)reinicia("falhou");return}
+      fN++;if(!fT)fT=agora;if(agora-fT>2000){inf.hidden=false;inf.textContent="motor "+plModo.toUpperCase()+" · "+(fonteUsada==="local"?"local":"rede")+" · "+Math.round(fN*1000/(agora-fT))+" quadros/s";const fps=fN*1000/(agora-fT);if(plModo==="gpu"&&fps<6){if(++lento>=2)reinicia("lento")}else lento=0;fN=0;fT=agora}
       const g=cv.getContext("2d");g.clearRect(0,0,cv.width,cv.height);
       const w0=r.worldLandmarks&&r.worldLandmarks[0],n=r.landmarks&&r.landmarks[0];
       if(!w0||!n){if(!semPessoa)semPessoa=agora;
@@ -152,7 +172,7 @@
       ativo=false;cancelAnimationFrame(raf);
       if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
       box&&box.remove();box=video=cv=null;
-      bt.textContent="📷 Praticar com a câmera (o modelo copia você)";bt.hidden=false;st.hidden=true;tm.hidden=true;
+      bt.textContent="📷 Praticar com a câmera (o modelo copia você)";bt.hidden=false;st.hidden=true;tm.hidden=true;inf.hidden=true;
       o.leve&&o.leve(false);if(!sem&&o.restaura)o.restaura();o.aoParar&&o.aoParar();
     }
     return {parar,suporta:sp=>!!sp&&!sp.postura&&!sp.perna2&&!sp.braco2,mostra(v){area.hidden=!v;if(!v)parar(true)},ativo:()=>ativo,_especDe:especDe};

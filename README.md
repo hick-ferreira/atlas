@@ -69,6 +69,6 @@ docs/                     prompts used to generate the images (in Portuguese)
 ## Credits and disclaimer
 
 - The illustrations were generated with Gemini and processed for the animations.
-- "Practice with the camera" (`shared/camera.js`) uses Google's MediaPipe Pose Landmarker (Apache-2.0), loaded from jsDelivr and Google Cloud Storage the first time it is used. Video is processed in the browser only: it is never recorded or uploaded.
+- "Practice with the camera" (`shared/camera.js`) uses Google's MediaPipe Pose Landmarker (Apache-2.0), served from a copy in `shared/mp/` (library `@mediapipe/tasks-vision` 0.10.14 and the pose models, Apache-2.0); if that copy cannot be loaded it falls back to jsDelivr and Google Cloud Storage. Video is processed in the browser only: it is never recorded or uploaded.
 - The content is study material based on classical anatomy. Palpation landmarks vary from person to person, and this site does not replace a professional assessment.
 - Choose a license for the code and for the images before making the repository public.
