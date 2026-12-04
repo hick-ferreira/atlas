@@ -3,6 +3,7 @@ import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js";
+import {criaPose} from "./pose3d.js";
 
 const DRACO="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/";
 const CSS=`
@@ -47,6 +48,12 @@ const CSS=`
 .v3-back{display:none}
 .v3-coach{position:absolute;left:12px;right:12px;bottom:40px;z-index:4;background:color-mix(in srgb,var(--surface) 95%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:.88rem;display:grid;gap:6px}
 .v3-coach[hidden]{display:none}
+.v3-along{position:absolute;left:12px;bottom:34px;z-index:3;min-width:190px;max-width:calc(100% - 24px);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.82rem;display:grid;gap:5px;pointer-events:none}
+.v3-along[hidden]{display:none}
+.v3-along b{font:700 .88rem var(--f-display)}
+.v3-along .t{height:8px;border-radius:5px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden}
+.v3-along .t i{display:block;height:100%;width:0;border-radius:5px;background:var(--c,#e8553f);transition:width .15s}
+.v3-along small{color:var(--muted);font-size:.72rem}
 .v3-coach b{font:700 .95rem var(--f-display)}
 .v3-coach ul{margin:0;padding-left:1.1em;display:grid;gap:3px;color:var(--muted);font-size:.84rem}
 @media (min-width:561px){.v3-coach ul{grid-template-columns:1fr 1fr;column-gap:22px}}
@@ -94,6 +101,7 @@ export function mount3D(o){
     <div class="v3-nome" hidden></div>
     <div class="v3-tip"></div>
     <div class="v3-cap" role="status"></div>
+    <div class="v3-along" hidden role="status" aria-live="polite"></div>
     <div class="v3-hint"></div>
     <div class="v3-coach" hidden role="dialog" aria-label="Como usar o modelo 3D"><b>Como usar o modelo 3D</b><ul class="v3-coach-l"></ul><button type="button" class="v3-btn" data-a="coachok">Entendi</button></div>
     <div class="v3-msg" role="status">Carregando o modelo 3D…</div>`;
@@ -102,11 +110,12 @@ export function mount3D(o){
   const H_OPTS=`
       <label><input type="checkbox" data-o="bones" checked> Ossos</label>
       <label><input type="checkbox" data-o="ctx" checked> Outros músculos da região</label>
+      <label><input type="checkbox" data-o="pele"> Corpo (pele translúcida)</label>
       <label><input type="checkbox" data-o="pins" checked> Origem e inserção do músculo escolhido</label>
       <label><input type="checkbox" data-o="leve"> Modo leve (mais rápido em aparelhos fracos)</label>
       <label>Transparência <input type="range" data-o="op" min="0" max="85" value="0" aria-label="Transparência dos músculos"></label>`;
   const H_LEG=`<div class="v3-leg"><span><i style="background:#4a5a70">O</i>origem</span><span><i style="background:#1d2733">I</i>inserção</span><span>posição aproximada: calculada a partir da forma do músculo e do osso mais próximo</span></div>
-    <div class="v3-note">Modelo Z-Anatomy (CC BY-SA 4.0). A contração é ilustrativa e exagerada, não mede a deformação real.</div>`;
+    <div class="v3-note">Modelo Z-Anatomy (CC BY-SA 4.0). Corpo (pele): BodyParts3D © The Database Center for Life Science, modificado por open-anatomy-3d (CC BY 4.0). A contração é ilustrativa e exagerada, não mede a deformação real.</div>`;
   if(emb){
     o.stageRoot.classList.add("v3-stage","emb");o.stageRoot.innerHTML=H_STAGE;
     if(o.listRoot){o.listRoot.classList.add("v3-listemb");o.listRoot.innerHTML=H_LIST}
@@ -132,6 +141,10 @@ export function mount3D(o){
   const scene=new THREE.Scene();
   const cam=new THREE.PerspectiveCamera(32,1,0.01,20);
   scene.add(cam);
+  const corpo=new THREE.Group();corpo.name="corpo";scene.add(corpo);   // tudo o que se move com a postura do corpo (deitado, sentado…)
+  const chaoTex=(()=>{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d"),g=x.createRadialGradient(128,128,10,128,128,126);g.addColorStop(0,"rgba(88,120,165,.7)");g.addColorStop(.7,"rgba(70,98,138,.38)");g.addColorStop(1,"rgba(60,85,120,0)");x.fillStyle=g;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)})();
+  const chao=new THREE.Mesh(new THREE.PlaneGeometry(3.2,3.2),new THREE.MeshBasicMaterial({map:chaoTex,transparent:true,depthWrite:false}));
+  chao.rotation.x=-Math.PI/2;chao.position.y=0.004;chao.renderOrder=-3;chao.visible=false;scene.add(chao);
   scene.add(new THREE.HemisphereLight(0xffffff,0x7d8a99,1.0));
   const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(0.5,0.8,1);cam.add(key);
   const fill=new THREE.DirectionalLight(0xffffff,0.5);fill.position.set(-1,-0.2,-0.6);cam.add(fill);
@@ -141,16 +154,16 @@ export function mount3D(o){
   const css=k=>getComputedStyle(document.documentElement).getPropertyValue("--"+k).trim()||"#888";
   const BONE=0xe6dfcf,CTX=0xb8a597;
   const FRACO=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2);
-  const S={sel:null,bones:true,ctx:o.ctx!==false,pins:true,op:0,iso:false,contract:false,leve:!!FRACO};
+  const S={sel:null,bones:true,ctx:o.ctx!==false,pins:true,pele:!FRACO,op:0,iso:false,contract:false,leve:!!FRACO};
   const EXTRA=new Set(o.extras||[]);
   const toque=matchMedia("(pointer:coarse)").matches;
   const CHAVE=o.storeKey||null;
   let ctxGuardado=false;
-  try{const m=JSON.parse(localStorage.getItem(CHAVE)||"null");if(m){["bones","ctx","pins","leve"].forEach(k=>{if(typeof m[k]==="boolean")S[k]=m[k]});ctxGuardado=typeof m.ctx==="boolean"}if(m&&m.op>=0&&m.op<=85)S.op=m.op}catch(e){}
+  try{const m=JSON.parse(localStorage.getItem(CHAVE)||"null");if(m){["bones","ctx","pins","pele","leve"].forEach(k=>{if(typeof m[k]==="boolean")S[k]=m[k]});ctxGuardado=typeof m.ctx==="boolean"}if(m&&m.op>=0&&m.op<=85)S.op=m.op}catch(e){}
   if(S.leve&&!ctxGuardado)S.ctx=false;
   if(S.leve){renderer.setPixelRatio(1);ctl.enableDamping=false}
-  const guarda=()=>{if(CHAVE)try{localStorage.setItem(CHAVE,JSON.stringify({bones:S.bones,ctx:S.ctx,pins:S.pins,op:S.op,leve:S.leve}))}catch(e){}};
-  ["bones","ctx","pins","leve"].forEach(k=>{const c=$(`[data-o=${k}]`);if(c)c.checked=S[k]});
+  const guarda=()=>{if(CHAVE)try{localStorage.setItem(CHAVE,JSON.stringify({bones:S.bones,ctx:S.ctx,pins:S.pins,pele:S.pele,op:S.op,leve:S.leve}))}catch(e){}};
+  ["bones","ctx","pins","pele","leve"].forEach(k=>{const c=$(`[data-o=${k}]`);if(c)c.checked=S[k]});
   {const r=$("[data-o=op]");if(r)r.value=S.op}
   $(".v3-hint").textContent=toque?"arraste de lado para girar · pince para aproximar · toque num músculo":"arraste para girar · role para aproximar · clique num músculo";
   const reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -194,6 +207,7 @@ export function mount3D(o){
   }
 
   /* ---- materiais e estado ---- */
+  const APAGA=new THREE.Color(0x8794a6);
   function aplica(){
     const sel=S.sel,opScale=1-S.op/100;
     entries.forEach(e=>{
@@ -204,7 +218,8 @@ export function mount3D(o){
         col=new THREE.Color(css(e.key));
         const on=!sel||e.key===sel;
         vis=!(S.iso&&sel&&!on);
-        op=(sel?(on?1:0.22):(EXTRA.has(e.key)?0.55:1))*opScale;
+        if(sel&&!on)col.lerp(APAGA,0.6);
+        op=(sel?(on?1:0.16):(EXTRA.has(e.key)?0.55:1))*opScale;
         if(sel&&on)em=.22;
       }
       e.obj.visible=vis;
@@ -218,7 +233,7 @@ export function mount3D(o){
   function select(k,silent,semFoco){
     S.sel=k;
     if(!silent&&!coach.hidden)fechaDica();
-    paintList();aplica();showInfo();montaPins();rotulo();if(!semFoco)focusOn(k);
+    paintList();aplica();showInfo();montaPins();rotulo();atualizaAlong();if(!semFoco)focusOn(k);
     const alvo=emb?o.scrollTarget:info;
     if(!silent&&celular()&&alvo)requestAnimationFrame(()=>{const r=alvo.getBoundingClientRect();if(r.top<barra()||r.bottom>innerHeight)rola(alvo)});
     if(!silent){avisa();if(o.onSelect)o.onSelect(k)}
@@ -270,6 +285,18 @@ export function mount3D(o){
   /* ---- carregamento ---- */
   const draco=new DRACOLoader().setDecoderPath(DRACO);
   const gltf=new GLTFLoader().setDRACOLoader(draco);
+  let peleObj=null,peleCarrega=null;const peleMalhas=[];
+  function aplicaPele(){
+    if(S.pele&&!peleObj&&!peleCarrega){
+      peleCarrega=gltf.loadAsync(base+"pele_masculina.glb").then(g=>{
+        const mat=new THREE.MeshStandardMaterial({color:0xe3b9a0,roughness:0.65,metalness:0,transparent:true,opacity:0.3,depthWrite:false,side:THREE.DoubleSide});
+        peleObj=new THREE.Group();peleObj.name="pele";
+        g.scene.traverse(n=>{if(n.isMesh){n.material=mat;n.renderOrder=-1;n.raycast=()=>{};peleMalhas.push(n)}});
+        peleObj.add(g.scene);corpo.add(peleObj);if(poser)peleMalhas.forEach(m=>poser.adicionaPele(m));peleObj.visible=S.pele;dirty=true;
+      }).catch(()=>{S.pele=false;const c=$("[data-o=pele]");if(c)c.checked=false}).finally(()=>{peleCarrega=null});
+    }
+    if(peleObj){peleObj.visible=S.pele;dirty=true}
+  }
   const nomeGrupo={};         // nome do nó -> chave do grupo
   order.forEach(k=>o.groups[k].forEach(n=>nomeGrupo[n+side]=k));
   const ossos=new Set(o.bones.map(n=>n[0]==="!"?n.slice(1):n+side));   // "!nome" = osso sem lado (vértebras, esterno)
@@ -301,7 +328,7 @@ export function mount3D(o){
   function zera(){
     loaded=false;entries.length=0;
     Object.keys(pins).forEach(k=>delete pins[k]);Object.keys(groups).forEach(k=>delete groups[k]);
-    [...scene.children].forEach(c=>{if(c.type==="Group")scene.remove(c)});
+    corpo.clear();[...scene.children].forEach(c=>{if(c.type==="Group"&&c!==corpo)scene.remove(c)});
     pinBox.innerHTML="";pinEls.length=0;
   }
   async function carregar(){
@@ -320,7 +347,7 @@ export function mount3D(o){
       const [esq,...musc]=await Promise.all(arq);
       const nomesPt=Object.assign({},...await Promise.all(nomes));
       texto("Montando o modelo…",99,"");await respira();
-      const holder=new THREE.Group();scene.add(holder);
+      const holder=new THREE.Group();corpo.add(holder);
 
       const bn=achaNos(esq.scene,nm=>ossos.has(nm));
       bn.forEach(n=>holder.attach(n));
@@ -390,9 +417,9 @@ export function mount3D(o){
       const h=all.getSize(new THREE.Vector3());
       dist=Math.max(h.y,h.x*1.4)*.5/Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*1.6;
       ctl.minDistance=dist*.25;ctl.maxDistance=dist*3.2;home={target:target.clone(),dist};
-      loaded=true;msg.hidden=true;rotulo();
+      loaded=true;if(S.pele)aplicaPele();msg.hidden=true;rotulo();
       {let vista=false;try{vista=!!localStorage.getItem(DICA)}catch(e){}if(!vista)abreDica(true)}
-      resize();goView(o.view0&&VIEWS[o.view0]?o.view0:"frente",true);paintList();aplica();
+      resize();goView(o.view0&&VIEWS[o.view0]?o.view0:(o.viewOf&&VIEWS[o.viewOf[o.initial]]?o.viewOf[o.initial]:"frente"),true);paintList();aplica();
       if(o.initial){
         select(o.initial,true,true);
         // link direto: músculo fora do enquadramento (escápula, tórax, glúteos...) já abre com a câmera nele
@@ -414,7 +441,7 @@ export function mount3D(o){
     order.forEach(k=>{
       const g=groups[k];if(!g)return;
       let a=0;
-      if(S.contract&&k===S.sel)a=reduz?.85:(1-Math.cos(((now-pulseT0)/1400)*Math.PI*2))/2;
+      if(S.contract&&!posed&&k===S.sel)a=reduz?.85:(1-Math.cos(((now-pulseT0)/1400)*Math.PI*2))/2;
       const long=1-0.08*a,per=1+0.12*a;
       g.pivot.scale.set(per,per,per);g.pivot.scale.setComponent(g.axis,long);
     });
@@ -429,7 +456,7 @@ export function mount3D(o){
   function legenda(t){cap.textContent=t;cap.classList.add("on");clearTimeout(capT);capT=setTimeout(()=>cap.classList.remove("on"),4500)}
   function montaPins(){
     pinBox.innerHTML="";pinEls.length=0;pinKey=null;
-    const k=S.sel;if(!k||!S.pins||!pins[k])return;
+    const k=S.sel;if(!k||!S.pins||!pins[k]||posed)return;
     pinKey=k;const x=o.info(k);
     pins[k].forEach(q=>{
       const d=document.createElement("div");d.className="v3-pin in";d.textContent=q.t;
@@ -445,7 +472,7 @@ export function mount3D(o){
     const g=S.sel&&groups[S.sel];
     if(!g||!nomeEl.parentNode){nomeEl.hidden=true;return}
     const w=stage.clientWidth,h=stage.clientHeight;
-    pv.copy(g.pivot.position).project(cam);
+    if(posed){const b=new THREE.Box3();entries.forEach(e=>{if(e.key===S.sel)b.expandByObject(e.obj)});if(b.isEmpty())pv.copy(g.pivot.position);else b.getCenter(pv)}else pv.copy(g.pivot.position);pv.project(cam);
     const vis=pv.z<1&&Math.abs(pv.x)<1&&Math.abs(pv.y)<1;
     nomeEl.hidden=!vis;
     if(!vis)return;
@@ -557,7 +584,7 @@ export function mount3D(o){
       if(S.leve){S.ctx=false;const c=$("[data-o=ctx]");if(c)c.checked=false}
       renderer.setPixelRatio(S.leve?1:Math.min(devicePixelRatio||1,2));ctl.enableDamping=!S.leve;resize();
     }
-    aplica();if(t==="pins")montaPins();guarda();
+    aplica();if(t==="pele")aplicaPele();if(t==="pins")montaPins();guarda();
   };
   hosts.forEach(h=>{h.addEventListener("click",onClick);h.addEventListener("input",onInput)});
   ctl.addEventListener("change",()=>dirty=true);
@@ -596,7 +623,42 @@ export function mount3D(o){
   const perto=()=>{if(iniciou){removeEventListener("scroll",perto);return}if(!gatilho.getClientRects().length)return;const r=gatilho.getBoundingClientRect();if(r.top<innerHeight+500){iniciou=true;io.disconnect();removeEventListener("scroll",perto);carregar().then(()=>renderNow())}};
   addEventListener("scroll",perto,{passive:true});setTimeout(perto,1200);
 
+  let posed=false,poser=null;
+  let poseMs=0;
+  function postura(spec){
+    const hy=poser&&poser.quadrilY?poser.quadrilY():0.9,p=spec&&spec.postura;
+    corpo.rotation.set(0,0,0);corpo.position.set(0,0,0);
+    if(p==="deitado"){corpo.rotation.x=-Math.PI/2;corpo.position.set(0,0.14,hy)}   // de costas no chão, quadril na origem
+    else if(p==="sentado")corpo.position.y=-(hy-0.09);                              // ísquios no chão
+    else if(spec&&typeof spec.desce==="number")corpo.position.y=-spec.desce;         // afundo: corpo desce até o joelho tocar o chão
+    chao.visible=!!spec;dirty=true;
+  }
+  function enquadra(c){
+    corpo.updateMatrixWorld(true);
+    const b=new THREE.Box3().setFromObject(peleObj&&peleObj.visible?peleObj:corpo),ctr=b.getCenter(new THREE.Vector3()),D=b.getSize(new THREE.Vector3()).length();
+    api.camera({az:c.az,el:c.el,alvo:ctr.toArray(),altura:D*(c.folga||0.85)/Math.min(1,cam.aspect||1)});
+  }
+  const alongEl=$(".v3-along");
+  let alvoSpec=null;
+  function atualizaAlong(){
+    if(!alongEl)return;
+    const k=S.sel,pc=posed&&poser&&alvoSpec?poser.progresso(alvoSpec):null;
+    if(pc==null||!isFinite(pc)){alongEl.hidden=true;return}
+    const p=Math.round(pc),nivel=p<15?"saindo do repouso":p<50?"a caminho":p<85?"quase lá":p<=108?"na posição do alongamento":"passou da posição";
+    const nome=k?(o.info(k).nome||o.info(k).title||""):"";
+    alongEl.hidden=false;alongEl.style.setProperty("--c",k?css(k):"#e8553f");
+    alongEl.innerHTML=`<b>${nome?nome+": ":""}${Math.min(p,999)}% da posição · ${nivel}</b><span class="t"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></span><small>Quanto falta para a posição recomendada do alongamento. Mova os controles ou o corpo até chegar a 100%.</small>`;
+  }
+  const getPoser=()=>poser||(poser=criaPose({scene,corpo,entries,lado:side.slice(1),modo:o.poseModo,marca:()=>{dirty=true;atualizaAlong()}}),peleMalhas.forEach(m=>poser.adicionaPele(m)),poser);
   const api={
+    pose(spec,opt){if(!loaded)return false;const ms=opt&&opt.anima===false?0:(opt&&opt.ms)||700;const ok=getPoser().para(spec,ms);if(ok){poseMs=ms;postura(spec);alvoSpec=opt&&opt.alvo?spec:opt&&opt.manter?alvoSpec:null;posed=true;pinBox.innerHTML="";pinEls.length=0}return ok},
+    progresso(){return posed&&poser&&alvoSpec?poser.progresso(alvoSpec):null},
+    poseReset(){if(!poser)return;alvoSpec=null;poser.volta(500);postura(null);posed=false;dirty=true;montaPins();atualizaAlong()},
+    camera(c){if(!loaded)return;if(c.auto){setTimeout(()=>enquadra(c),poseMs+120);return}const az=THREE.MathUtils.degToRad(c.az||0),el=THREE.MathUtils.degToRad(c.el??4),t=new THREE.Vector3(...(c.alvo||[0,1.3,0])),d=(c.altura||1)/2/Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*1.0;
+      const to=t.clone().add(new THREE.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(d));target=t.clone();dist=d;
+      if(reduz){cam.position.copy(to);ctl.target.copy(t);ctl.update();dirty=true;return}
+      anim={t0:performance.now(),dur:700,from:cam.position.clone(),to,tf:ctl.target.clone(),tt:t};},
+    poseAncoras:()=>poser?poser.ancoras():{},
     highlight(k){if(loaded&&k&&k!==S.sel)select(k,true);else if(!loaded)o.initial=k},
     renderNow,resize(){resize();dirty=true},escolher(k){if(loaded&&k)select(k)},start(){if(!iniciou){iniciou=true;io.disconnect();return carregar().then(renderNow)}},
     state:S,view:goView,pins:()=>pins,frames:()=>nf,

@@ -11,7 +11,8 @@ import {fileURLToPath} from 'node:url';
 const raiz=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const BASE=process.env.BASE||'http://localhost:8000';
 const CHROME=process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const REGIOES={coxa:'Coxa',ombro:'Braço e ombro'};
+const PASTAS={coxa:'membros-inferiores',ombro:'membros-superiores'};
+const REGIOES={coxa:'Membros inferiores',ombro:'Membros superiores'};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 const chrome=spawn(CHROME,['--headless=new','--remote-debugging-port=9444','--user-data-dir='+fs.mkdtempSync(path.join(os.tmpdir(),'idx-')),'about:blank'],{stdio:'ignore'});
@@ -34,9 +35,9 @@ const EXTRAIR=`(()=>{
 
 const itens=[],alongamentos=[];
 for(const [reg,nome] of Object.entries(REGIOES)){
-  await send('Page.navigate',{url:`${BASE}/${reg}/`});await sleep(3500);
+  await send('Page.navigate',{url:`${BASE}/${PASTAS[reg]}/`});await sleep(3500);
   const d=await avalia(EXTRAIR);
-  const url=h=>`${reg}/#${h}`;
+  const url=h=>`${PASTAS[reg]}/#${h}`;
   d.mus.forEach(m=>itens.push({t:'musculo',regiao:reg,titulo:m.nome,sub:`${nome} · ${m.lat}`,
     url:url(m.modo==='ilu'?`m=${m.id}`:m.modo==='3d'?`d=3d&m=${m.id}`:`x=${m.id}&s=secGroups`),
     texto:[m.lat,m.resumo,m.origem,m.insercao,m.nervo,m.acao,m.quiz].join(' ')}));

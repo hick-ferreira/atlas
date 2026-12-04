@@ -2,7 +2,7 @@
    Chaves do hash: m = músculo, v = vista 3D, x = ficha de grupo, c = aba clínica, t = teste, s = seção.
    Só m, x e v são lembrados entre visitas; o resto vale apenas para o link. */
 (function(){
-  const reg=(location.pathname.match(/\/(coxa|ombro)(\/|$)/)||[])[1]||"home";
+  const reg=({"membros-inferiores":"coxa","membros-superiores":"ombro",coxa:"coxa",ombro:"ombro"})[(location.pathname.match(/\/(membros-inferiores|membros-superiores|coxa|ombro)(\/|$)/)||[])[1]]||"home";
   const KEY="atlas:"+reg,LEMBRAR=["m","x","v"];
   const lerUrl=()=>{const o={};new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>{o[k]=v});return o};
   const lerSalvo=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return{}}};

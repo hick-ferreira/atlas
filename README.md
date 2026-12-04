@@ -2,8 +2,8 @@
 
 An interactive anatomy atlas for study and reference, with animated illustrations. A bar at the top switches between regions.
 
-- **Thigh** (`coxa/`): the quadriceps muscles and the extensor, flexor, adductor and abductor groups.
-- **Arm and shoulder** (`ombro/`): deltoid, rotator cuff, biceps, brachialis, coracobrachialis and triceps (illustrated atlas, front and back), plus the scapular and chest muscles (pectoralis major/minor, serratus anterior, trapezius, rhomboids, levator scapulae, latissimus dorsi) in the 3D viewer and the groups section, with palpation notes, stretches, strengthening examples and a quiz. Movement animation and stretch illustrations are still to come.
+- **Lower limbs** (`membros-inferiores/`, thigh for now): the quadriceps muscles and the extensor, flexor, adductor and abductor groups.
+- **Upper limbs** (`membros-superiores/`, shoulder and arm for now): deltoid, rotator cuff, biceps, brachialis, coracobrachialis and triceps (illustrated atlas, front and back), plus the scapular and chest muscles (pectoralis major/minor, serratus anterior, trapezius, rhomboids, levator scapulae, latissimus dorsi) in the 3D viewer and the groups section, with palpation notes, stretches, strengthening examples and a quiz. Movement animation and stretch illustrations are still to come.
 
 More body regions will be added.
 
@@ -54,13 +54,13 @@ shared/estudo.js          multiple-choice challenge and the searchable summary t
 shared/clinica.js         clinical assessment section (ranges, tests, red flags, sources)
 shared/viewer3d.js        3D viewer (three.js from a CDN, loads the GLB models lazily)
 shared/nav.js             region bar shared by all pages (add new regions here)
-coxa/index.html           thigh page (HTML, CSS and JS)
-coxa/img/quad-perna.jpg   main thigh illustration
-coxa/img/movimento/       knee and hip scrub videos + source sheet
-coxa/img/alongamentos/    images (and one video) for each stretch
-ombro/index.html          arm and shoulder page
-ombro/img/                front and back illustrations (stretch images go in img/alongamentos/)
-modelos/                  3D skeleton and muscle models (GLB) from Z-Anatomy, see modelos/LEIA-ME.md
+membros-inferiores/index.html           thigh page (HTML, CSS and JS)
+membros-inferiores/img/quad-perna.jpg   main thigh illustration
+membros-inferiores/img/movimento/       knee and hip scrub videos + source sheet
+membros-inferiores/img/alongamentos/    images (and one video) for each stretch
+membros-superiores/index.html          arm and shoulder page
+membros-superiores/img/                front and back illustrations (stretch images go in img/alongamentos/)
+modelos/                  3D skeleton and muscle models (GLB) from Z-Anatomy, plus the translucent skin (pele_masculina.glb), see modelos/LEIA-ME.md
 folheto/index.html        printable exercise handout
 tools/gerar-indice.mjs    regenerates shared/indice.json from the page data (run with the site on localhost:8000)
 docs/                     prompts used to generate the images (in Portuguese)
@@ -69,5 +69,6 @@ docs/                     prompts used to generate the images (in Portuguese)
 ## Credits and disclaimer
 
 - The illustrations were generated with Gemini and processed for the animations.
+- "Practice with the camera" (`shared/camera.js`) uses Google's MediaPipe Pose Landmarker (Apache-2.0), loaded from jsDelivr and Google Cloud Storage the first time it is used. Video is processed in the browser only: it is never recorded or uploaded.
 - The content is study material based on classical anatomy. Palpation landmarks vary from person to person, and this site does not replace a professional assessment.
 - Choose a license for the code and for the images before making the repository public.

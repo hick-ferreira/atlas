@@ -1,0 +1,578 @@
+{
+ "glmax": {
+  "perna": {
+   "d1": [
+    0.151,
+    0.422,
+    0.894
+   ],
+   "d2": [
+    -0.001,
+    -0.984,
+    -0.177
+   ]
+  },
+  "setas": [
+   {
+    "de": "joelho",
+    "dir": [
+     0,
+     0.7,
+     -0.7
+    ],
+    "comp": 0.14
+   }
+  ],
+  "cam": {
+   "auto": true,
+   "az": -90,
+   "el": 8
+  },
+  "sel": "glmax",
+  "postura": "deitado"
+ },
+ "isq": {
+  "perna": {
+   "d1": [
+    0.0,
+    -0.087,
+    0.996
+   ],
+   "d2": [
+    0.0,
+    -0.087,
+    0.996
+   ]
+  },
+  "setas": [
+   {
+    "de": "pe",
+    "dir": [
+     0,
+     0.5,
+     -0.85
+    ],
+    "comp": 0.14
+   }
+  ],
+  "cam": {
+   "auto": true,
+   "az": -90,
+   "el": 8
+  },
+  "sel": "isq",
+  "postura": "deitado"
+ },
+ "admag": {
+  "perna": {
+   "d1": [
+    -0.766,
+    0.0,
+    0.643
+   ],
+   "d2": [
+    -0.766,
+    0.0,
+    0.643
+   ]
+  },
+  "setas": [
+   {
+    "de": "perna",
+    "desloca": [
+     -0.1,
+     0,
+     0
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ],
+    "comp": 0.14
+   }
+  ],
+  "cam": {
+   "auto": true,
+   "az": 0,
+   "el": 32
+  },
+  "sel": "admag",
+  "postura": "sentado",
+  "espelho": true,
+  "tronco": {
+   "frente": 18
+  }
+ },
+ "grac": {
+  "perna": {
+   "d1": [
+    -0.766,
+    0.0,
+    0.643
+   ],
+   "d2": [
+    -0.766,
+    0.0,
+    0.643
+   ]
+  },
+  "setas": [
+   {
+    "de": "perna",
+    "desloca": [
+     -0.1,
+     0,
+     0
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ],
+    "comp": 0.14
+   }
+  ],
+  "cam": {
+   "auto": true,
+   "az": 0,
+   "el": 32
+  },
+  "sel": "grac",
+  "postura": "sentado",
+  "espelho": true,
+  "tronco": {
+   "frente": 18
+  }
+ },
+ "ilio": {
+  "perna": {
+   "d1": [
+    -0.0,
+    -0.927,
+    -0.375
+   ],
+   "d2": [
+    0.0,
+    0.454,
+    -0.891
+   ]
+  },
+  "tronco": {
+   "frente": 0
+  },
+  "setas": [
+   {
+    "de": "quadril",
+    "desloca": [
+     0,
+     0,
+     0.05
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "comp": 0.14
+   }
+  ],
+  "cam": {
+   "auto": true,
+   "az": -90,
+   "el": 8
+  },
+  "sel": "ilio",
+  "desce": 0.4,
+  "perna2": {
+   "d1": [
+    -0.08,
+    0.0,
+    0.997
+   ],
+   "d2": [
+    -0.08,
+    -0.997,
+    0.0
+   ]
+  }
+ },
+ "rfe": {
+  "perna": {
+   "d1": [
+    -0.0,
+    -0.966,
+    -0.259
+   ],
+   "d2": [
+    0.0,
+    0.766,
+    -0.643
+   ]
+  },
+  "setas": [
+   {
+    "de": "tornozelo",
+    "dir": [
+     0,
+     0.5,
+     -0.85
+    ],
+    "comp": 0.12
+   }
+  ],
+  "cam": {
+   "auto": true,
+   "az": -90,
+   "el": 8
+  },
+  "sel": "rf",
+  "zona": {
+   "tipo": "seg",
+   "seg": "coxa",
+   "t": [
+    0.1,
+    0.95
+   ],
+   "rotulo": "Você sente aqui: na frente da coxa."
+  }
+ },
+ "vastos": {
+  "perna": {
+   "d1": [
+    -0.0,
+    -0.966,
+    -0.259
+   ],
+   "d2": [
+    0.0,
+    0.766,
+    -0.643
+   ]
+  },
+  "setas": [
+   {
+    "de": "tornozelo",
+    "dir": [
+     0,
+     0.5,
+     -0.85
+    ],
+    "comp": 0.12
+   }
+  ],
+  "cam": {
+   "auto": true,
+   "az": -90,
+   "el": 8
+  },
+  "sel": "vl",
+  "zona": {
+   "tipo": "seg",
+   "seg": "coxa",
+   "t": [
+    0.1,
+    0.95
+   ],
+   "rotulo": "Você sente aqui: na frente da coxa."
+  }
+ },
+ "sart": {
+  "perna": {
+   "d1": [
+    0.174,
+    -0.913,
+    -0.369
+   ],
+   "d2": [
+    0.174,
+    0.447,
+    -0.877
+   ]
+  },
+  "setas": [
+   {
+    "de": "joelho",
+    "dir": [
+     1,
+     0,
+     0
+    ],
+    "comp": 0.12
+   }
+  ],
+  "cam": {
+   "auto": true,
+   "az": -90,
+   "el": 8
+  },
+  "sel": "sart",
+  "desce": 0.4,
+  "tronco": {
+   "frente": 0
+  },
+  "perna2": {
+   "d1": [
+    -0.08,
+    0.0,
+    0.997
+   ],
+   "d2": [
+    -0.08,
+    -0.997,
+    0.0
+   ]
+  }
+ },
+ "tfl": {
+  "perna": {
+   "d1": [
+    0.31,
+    -0.93,
+    -0.2
+   ],
+   "d2": [
+    0.31,
+    -0.93,
+    -0.2
+   ]
+  },
+  "tronco": {
+   "lateral": 16
+  },
+  "setas": [
+   {
+    "de": "quadril",
+    "desloca": [
+     -0.15,
+     0,
+     0
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ],
+    "comp": 0.12
+   }
+  ],
+  "cam": {
+   "auto": true,
+   "az": 0,
+   "el": 8
+  }
+ },
+ "glmed": {
+  "perna": {
+   "d1": [
+    0.31,
+    -0.93,
+    -0.2
+   ],
+   "d2": [
+    0.31,
+    -0.93,
+    -0.2
+   ]
+  },
+  "tronco": {
+   "lateral": 16
+  },
+  "setas": [
+   {
+    "de": "quadril",
+    "desloca": [
+     -0.15,
+     0,
+     0
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ],
+    "comp": 0.12
+   }
+  ],
+  "cam": {
+   "auto": true,
+   "az": 0,
+   "el": 8
+  },
+  "sel": "glmed"
+ },
+ "glmin": {
+  "perna": {
+   "d1": [
+    0.31,
+    -0.93,
+    -0.2
+   ],
+   "d2": [
+    0.31,
+    -0.93,
+    -0.2
+   ]
+  },
+  "tronco": {
+   "lateral": 16
+  },
+  "setas": [
+   {
+    "de": "quadril",
+    "desloca": [
+     -0.15,
+     0,
+     0
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ],
+    "comp": 0.12
+   }
+  ],
+  "cam": {
+   "auto": true,
+   "az": 0,
+   "el": 8
+  },
+  "sel": "glmin"
+ },
+ "pect": {
+  "perna": {
+   "d1": [
+    -0.766,
+    0.0,
+    0.643
+   ],
+   "d2": [
+    0.966,
+    0.0,
+    0.258
+   ]
+  },
+  "setas": [
+   {
+    "de": "joelho",
+    "dir": [
+     0,
+     -1,
+     0
+    ],
+    "comp": 0.12
+   }
+  ],
+  "cam": {
+   "auto": true,
+   "az": 0,
+   "el": 32
+  },
+  "sel": "pect",
+  "zona": {
+   "tipo": "seg",
+   "seg": "coxa",
+   "t": [
+    0.12,
+    0.9
+   ],
+   "rotulo": "Você sente aqui: na parte de dentro da coxa, perto da virilha."
+  },
+  "postura": "sentado",
+  "espelho": true,
+  "tronco": {
+   "frente": 8
+  }
+ },
+ "adlong": {
+  "perna": {
+   "d1": [
+    -0.766,
+    0.0,
+    0.643
+   ],
+   "d2": [
+    0.966,
+    0.0,
+    0.258
+   ]
+  },
+  "setas": [
+   {
+    "de": "joelho",
+    "dir": [
+     0,
+     -1,
+     0
+    ],
+    "comp": 0.12
+   }
+  ],
+  "cam": {
+   "auto": true,
+   "az": 0,
+   "el": 32
+  },
+  "sel": "adlong",
+  "zona": {
+   "tipo": "seg",
+   "seg": "coxa",
+   "t": [
+    0.12,
+    0.9
+   ],
+   "rotulo": "Você sente aqui: na parte de dentro da coxa, perto da virilha."
+  },
+  "postura": "sentado",
+  "espelho": true,
+  "tronco": {
+   "frente": 8
+  }
+ },
+ "adcurt": {
+  "perna": {
+   "d1": [
+    -0.766,
+    0.0,
+    0.643
+   ],
+   "d2": [
+    0.966,
+    0.0,
+    0.258
+   ]
+  },
+  "setas": [
+   {
+    "de": "joelho",
+    "dir": [
+     0,
+     -1,
+     0
+    ],
+    "comp": 0.12
+   }
+  ],
+  "cam": {
+   "auto": true,
+   "az": 0,
+   "el": 32
+  },
+  "sel": "adcurt",
+  "zona": {
+   "tipo": "seg",
+   "seg": "coxa",
+   "t": [
+    0.12,
+    0.9
+   ],
+   "rotulo": "Você sente aqui: na parte de dentro da coxa, perto da virilha."
+  },
+  "postura": "sentado",
+  "espelho": true,
+  "tronco": {
+   "frente": 8
+  }
+ }
+}

@@ -1,0 +1,2444 @@
+{
+"abducao/000": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 0.0
+},
+"braco_r": {
+"d1": [
+-0.0,
+-1.0,
+0
+],
+"d2": [
+-0.0,
+-1.0,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/005": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 0.0
+},
+"braco_r": {
+"d1": [
+-0.0872,
+-0.9962,
+0
+],
+"d2": [
+-0.0872,
+-0.9962,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/010": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 0.0
+},
+"braco_r": {
+"d1": [
+-0.1736,
+-0.9848,
+0
+],
+"d2": [
+-0.1736,
+-0.9848,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/015": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 0.0
+},
+"braco_r": {
+"d1": [
+-0.2588,
+-0.9659,
+0
+],
+"d2": [
+-0.2588,
+-0.9659,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/020": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 0.0
+},
+"braco_r": {
+"d1": [
+-0.342,
+-0.9397,
+0
+],
+"d2": [
+-0.342,
+-0.9397,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/025": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 0.0
+},
+"braco_r": {
+"d1": [
+-0.4226,
+-0.9063,
+0
+],
+"d2": [
+-0.4226,
+-0.9063,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/030": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 0.0
+},
+"braco_r": {
+"d1": [
+-0.5,
+-0.866,
+0
+],
+"d2": [
+-0.5,
+-0.866,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/035": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 0.75
+},
+"braco_r": {
+"d1": [
+-0.5736,
+-0.8192,
+0
+],
+"d2": [
+-0.5736,
+-0.8192,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/040": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 1.5
+},
+"braco_r": {
+"d1": [
+-0.6428,
+-0.766,
+0
+],
+"d2": [
+-0.6428,
+-0.766,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/045": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 2.25
+},
+"braco_r": {
+"d1": [
+-0.7071,
+-0.7071,
+0
+],
+"d2": [
+-0.7071,
+-0.7071,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/050": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 3.0
+},
+"braco_r": {
+"d1": [
+-0.766,
+-0.6428,
+0
+],
+"d2": [
+-0.766,
+-0.6428,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/055": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 3.75
+},
+"braco_r": {
+"d1": [
+-0.8192,
+-0.5736,
+0
+],
+"d2": [
+-0.8192,
+-0.5736,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/060": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 4.5
+},
+"braco_r": {
+"d1": [
+-0.866,
+-0.5,
+0
+],
+"d2": [
+-0.866,
+-0.5,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/065": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 5.25
+},
+"braco_r": {
+"d1": [
+-0.9063,
+-0.4226,
+0
+],
+"d2": [
+-0.9063,
+-0.4226,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/070": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 6.0
+},
+"braco_r": {
+"d1": [
+-0.9397,
+-0.342,
+0
+],
+"d2": [
+-0.9397,
+-0.342,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/075": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 6.75
+},
+"braco_r": {
+"d1": [
+-0.9659,
+-0.2588,
+0
+],
+"d2": [
+-0.9659,
+-0.2588,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/080": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 7.5
+},
+"braco_r": {
+"d1": [
+-0.9848,
+-0.1736,
+0
+],
+"d2": [
+-0.9848,
+-0.1736,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/085": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 8.25
+},
+"braco_r": {
+"d1": [
+-0.9962,
+-0.0872,
+0
+],
+"d2": [
+-0.9962,
+-0.0872,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/090": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 9.0
+},
+"braco_r": {
+"d1": [
+-1.0,
+-0.0,
+0
+],
+"d2": [
+-1.0,
+-0.0,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/095": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 9.75
+},
+"braco_r": {
+"d1": [
+-0.9962,
+0.0872,
+0
+],
+"d2": [
+-0.9962,
+0.0872,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/100": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 10.5
+},
+"braco_r": {
+"d1": [
+-0.9848,
+0.1736,
+0
+],
+"d2": [
+-0.9848,
+0.1736,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/105": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 11.25
+},
+"braco_r": {
+"d1": [
+-0.9659,
+0.2588,
+0
+],
+"d2": [
+-0.9659,
+0.2588,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/110": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 12.0
+},
+"braco_r": {
+"d1": [
+-0.9397,
+0.342,
+0
+],
+"d2": [
+-0.9397,
+0.342,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/115": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 12.75
+},
+"braco_r": {
+"d1": [
+-0.9063,
+0.4226,
+0
+],
+"d2": [
+-0.9063,
+0.4226,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/120": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 13.5
+},
+"braco_r": {
+"d1": [
+-0.866,
+0.5,
+0
+],
+"d2": [
+-0.866,
+0.5,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/125": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 14.25
+},
+"braco_r": {
+"d1": [
+-0.8192,
+0.5736,
+0
+],
+"d2": [
+-0.8192,
+0.5736,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/130": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 15.0
+},
+"braco_r": {
+"d1": [
+-0.766,
+0.6428,
+0
+],
+"d2": [
+-0.766,
+0.6428,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/135": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 15.75
+},
+"braco_r": {
+"d1": [
+-0.7071,
+0.7071,
+0
+],
+"d2": [
+-0.7071,
+0.7071,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/140": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 16.5
+},
+"braco_r": {
+"d1": [
+-0.6428,
+0.766,
+0
+],
+"d2": [
+-0.6428,
+0.766,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/145": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 17.25
+},
+"braco_r": {
+"d1": [
+-0.5736,
+0.8192,
+0
+],
+"d2": [
+-0.5736,
+0.8192,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"abducao/150": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Clavicular part of deltoid muscle.r": "#e0563f",
+"Acromial part of deltoid muscle.r": "#e0563f",
+"Scapular spinal part of deltoid muscle.r": "#e0563f",
+"Supraspinatus muscle.r": "#3b6fd0",
+"Infraspinatus muscle.r": "#27a068",
+"Teres minor muscle.r": "#9b4fd0",
+"Subscapularis muscle.r": "#e6b800"
+},
+"pose": {
+"omoplata_r": {
+"sobe": 18.0
+},
+"braco_r": {
+"d1": [
+-0.5,
+0.866,
+0
+],
+"d2": [
+-0.5,
+0.866,
+0
+]
+}
+},
+"cam": {
+"az": 0,
+"el": 3,
+"alvo": [
+-0.12,
+1.4,
+0
+],
+"altura": 1.2
+}
+},
+"cotovelo/000": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-1.0,
+0.0
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/005": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.9962,
+0.0872
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/010": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.9848,
+0.1736
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/015": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.9659,
+0.2588
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/020": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.9397,
+0.342
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/025": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.9063,
+0.4226
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/030": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.866,
+0.5
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/035": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.8192,
+0.5736
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/040": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.766,
+0.6428
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/045": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.7071,
+0.7071
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/050": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.6428,
+0.766
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/055": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.5736,
+0.8192
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/060": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.5,
+0.866
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/065": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.4226,
+0.9063
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/070": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.342,
+0.9397
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/075": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.2588,
+0.9659
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/080": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.1736,
+0.9848
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/085": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.0872,
+0.9962
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/090": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+-0.0,
+1.0
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/095": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+0.0872,
+0.9962
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/100": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+0.1736,
+0.9848
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/105": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+0.2588,
+0.9659
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/110": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+0.342,
+0.9397
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/115": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+0.4226,
+0.9063
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/120": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+0.5,
+0.866
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/125": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+0.5736,
+0.8192
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/130": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+0.6428,
+0.766
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/135": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+0.7071,
+0.7071
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/140": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+0.766,
+0.6428
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+},
+"cotovelo/145": {
+"w": 800,
+"h": 600,
+"musculos": "todos",
+"opMusculos": 0.07,
+"cores": {
+"Long head of biceps brachii.r": "#f08a24",
+"Short head of biceps brachii.r": "#f08a24",
+"Brachialis muscle.r": "#e8689c",
+"Long head of triceps brachii.r": "#3d5f94",
+"Lateral head of triceps brachii.r": "#3d5f94",
+"Medial head of triceps brachii.r": "#3d5f94"
+},
+"pose": {
+"braco_r": {
+"d1": [
+0,
+-1,
+0
+],
+"d2": [
+0,
+0.8192,
+0.5736
+]
+}
+},
+"cam": {
+"az": -90,
+"el": 3,
+"alvo": [
+0,
+1.12,
+0.12
+],
+"altura": 0.8
+}
+}
+}

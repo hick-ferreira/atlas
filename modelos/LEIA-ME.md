@@ -15,3 +15,6 @@ Skeleton and muscles exported from Z-Anatomy (Blender) as Draco-compressed GLB.
 ## License
 
 Z-Anatomy models are CC BY-SA 4.0 (based on BodyParts3D, CC BY-SA 2.1 JP). These files are derivatives: keep the attribution and the same license.
+
+## pele_masculina.glb
+Skin layer from open-anatomy-3d (https://github.com/MervinR07/open-anatomy-3d, code MIT, models CC BY 4.0). Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0); modified by open-anatomy-3d. Positions baked into world space (metres) to match the Z-Anatomy skeleton within ~1–3 cm.

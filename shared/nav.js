@@ -1,11 +1,11 @@
 /* Barra de regiões compartilhada: adicione uma linha em REGIOES para cada nova região do atlas. */
 (function(){
   const REGIOES=[
-    {id:"coxa",nome:"Coxa",sub:"Quadríceps e grupos da coxa"},
-    {id:"ombro",nome:"Braço e ombro",sub:"Deltoide, manguito, bíceps e tríceps"}
+    {id:"ombro",pasta:"membros-superiores",nome:"Membros superiores",sub:"Ombro e braço: deltoide, manguito, bíceps e tríceps"},
+    {id:"coxa",pasta:"membros-inferiores",nome:"Membros inferiores",sub:"Coxa: quadríceps e grupos musculares"}
   ];
   const s=document.currentScript,base=new URL("../",s.src).href;
-  const atual=(location.pathname.match(/\/(coxa|ombro)(\/|$)/)||[])[1]||"";
+  const atual=({"membros-inferiores":"coxa","membros-superiores":"ombro",coxa:"coxa",ombro:"ombro"})[(location.pathname.match(/\/(membros-inferiores|membros-superiores|coxa|ombro)(\/|$)/)||[])[1]]||"";
   const noFolheto=/\/folheto(\/|$)/.test(location.pathname);
   const css=document.createElement("style");
   css.textContent=`
@@ -31,7 +31,7 @@
   document.head.appendChild(css);
   const nav=document.createElement("nav");nav.className="rnav";nav.setAttribute("aria-label","Regiões do atlas");
   nav.innerHTML='<div class="rnav-in"><a class="home" href="'+base+'"'+(atual?"":' aria-current="page"')+'>Atlas</a>'+
-    REGIOES.map(r=>'<a href="'+base+r.id+'/" title="'+r.sub+'"'+(r.id===atual?' aria-current="page"':"")+'>'+r.nome+'</a>').join("")+
+    REGIOES.map(r=>'<a href="'+base+r.pasta+'/" title="'+r.sub+'"'+(r.id===atual?' aria-current="page"':"")+'>'+r.nome+'</a>').join("")+
     '<span class="fim"><a class="fl" href="'+base+'folheto/"'+(noFolheto?' aria-current="page"':"")+' title="Folheto de exercícios para imprimir" aria-label="Folheto de exercícios"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg><span class="t">Folheto</span><span class="bd" id="rnav-bd" hidden></span></a>'+
     '<button type="button" class="rnav-busca" aria-label="Buscar no atlas" aria-keyshortcuts="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Buscar</span><kbd>/</kbd></button></span></div>';
   document.body.insertBefore(nav,document.body.firstChild);
