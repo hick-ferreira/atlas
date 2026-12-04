@@ -10,10 +10,10 @@
   const perp=(d1,z)=>{const n=[0,0,z],p=dot(n,d1),w=[n[0]-p*d1[0],n[1]-p*d1[1],n[2]-p*d1[2]];return Math.hypot(...w)<.15?null:nrm(w)};
   /* [id, grupo, nome positivo, nome negativo, referência positiva (°), referência negativa (°), nota] */
   const ARM=[
-    ["fl","Ombro","Flexão","Extensão",180,60,"Levantar o braço à frente ↔ levá-lo para trás."],
-    ["ab","Ombro","Abdução","Adução",180,30,"Levantar o braço de lado ↔ trazê-lo para o corpo."],
-    ["hz","Ombro","Adução horizontal","Abdução horizontal",135,45,"Com o braço na altura do ombro: cruzar o peito ↔ abrir para trás."],
-    ["rt","Ombro","Rotação externa","Rotação interna",90,70,"Medida com o cotovelo a 90°: girar o antebraço para fora ↔ para dentro."],
+    ["fl","Ombro","Flexão","Extensão",180,60,"Levantar o braço à frente ↔ levá-lo para trás (extensão: 60° na AAOS; alguns livros usam 40–45°)."],
+    ["ab","Ombro","Abdução","Adução",180,30,"Levantar o braço de lado ↔ trazê-lo para o corpo (adução: valor aproximado)."],
+    ["hz","Ombro","Adução horizontal","Abdução horizontal",135,45,"Com o braço na altura do ombro: cruzar o peito ↔ abrir para trás (adução: valor de referência aproximado)."],
+    ["rt","Ombro","Rotação externa","Rotação interna",90,70,"Cotovelo a 90° e braço ao lado: girar o antebraço para fora ↔ para dentro (no exame clínico também se mede com o ombro a 90° de abdução)."],
     ["co","Cotovelo","Flexão","",150,0,"Dobrar o cotovelo."],
     ["pr","Antebraço","Pronação","Supinação",80,80,"Palma para baixo ↔ palma para cima (o modelo começa em supinação, como na posição anatômica)."]];
   const LEG=[

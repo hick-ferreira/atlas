@@ -433,7 +433,7 @@ section[id],#stageFig,#gdet{scroll-margin-top:calc(var(--rnav-h,52px) + 62px)}
       <div id="poseSteps" class="poseSteps" hidden></div>
       <div id="camHost"></div>
       <details class="poseCtl"><summary>Explorar o movimento livremente (opcional)</summary>
-      <p class="poseHint">Mova os controles para ver o braço e os músculos em qualquer ângulo. Isto não é o alongamento: a barra de progresso só aparece na posição do alongamento.</p>
+      <p class="poseHint">Mova os controles para ver o braço e os músculos em qualquer ângulo. Isto não é o alongamento: a barra de progresso só aparece na posição do alongamento. As amplitudes são valores de referência de livros de goniometria (AAOS, Norkin &amp; White); em adultos reais a média costuma ser um pouco menor e varia entre autores.</p>
       <div id="poseRows"></div>
       </details>
       <button type="button" class="lk" id="poseReset" hidden>Voltar à posição normal</button>
@@ -456,7 +456,7 @@ section[id],#stageFig,#gdet{scroll-margin-top:calc(var(--rnav-h,52px) + 62px)}
     <h2>Alongamentos</h2>
     <p>Escolha um alongamento: 3 passos simples e a posição no modelo 3D.</p>
   </div>
-  <div class="note"><b>Como alongar:</b> mantenha cada posição por 20 a 30 segundos, repita de 2 a 4 vezes por lado e vá só até sentir um estiramento firme, sem dor. Dor aguda, formigamento ou queimação são sinais para reduzir a amplitude ou parar. Em ombros com luxação prévia ou dor persistente, alongue com orientação profissional.</div>
+  <div class="note"><b>Como alongar:</b> mantenha cada posição por 15 a 30 segundos (pessoas mais velhas podem precisar de 30 a 60), repita de 2 a 4 vezes por lado, ao menos 2 a 3 dias por semana e vá só até sentir um estiramento firme, sem dor. Dor aguda, formigamento ou queimação são sinais para reduzir a amplitude ou parar. Em ombros com luxação prévia ou dor persistente, alongue com orientação profissional.</div>
   <div class="seg vseg" id="vseg" role="group" aria-label="Ver por"><button type="button" data-v="along" aria-pressed="true">Por alongamento</button><button type="button" data-v="musc" aria-pressed="false">Por músculo</button></div>
   <div class="alongList" id="alongList"></div>
   <div id="muscView" hidden>
@@ -565,7 +565,7 @@ const M={
     resumo:"O maior e mais forte do manguito. Fica na face anterior da escápula, entre ela e as costelas, e é o rotador interno do ombro.",
     origem:"Fossa subescapular, na face anterior da escápula",
     insercao:"Tubérculo menor do úmero",
-    nervo:"Nervos subescapulares superior e inferior (C5–C7)",
+    nervo:"Nervos subescapulares superior e inferior (C5–C6; alguns textos incluem C7)",
     acao:"Gira o braço para dentro e impede a cabeça do úmero de deslizar para a frente",
     tags:["Manguito rotador","Rotador interno","Estabilizador anterior"],
     steps:["Ele não pode ser palpado diretamente, porque fica sob a escápula.","Ache o tubérculo menor do úmero, logo à frente da cabeça do úmero, sob o processo coracoide.","Gire o braço para dentro contra uma resistência e sinta a região anterior do ombro firmar."],
@@ -637,7 +637,7 @@ const G={
 };
 const GT={abd:"Abdutores",flx:"Flexores",ext:"Extensores",rot:"Rotadores"};
 const SUBL={ombro:"No ombro",cotovelo:"No cotovelo",externa:"Rotação externa",interna:"Rotação interna"};
-const TEMPO="20–30 s · 2 a 4 repetições por lado";
+const TEMPO="15–30 s · 2 a 4 repetições por lado (30–60 s para pessoas mais velhas)";
 const X={
  delant:{nome:"Deltoide anterior",lat:"M. deltoideus, parte clavicular",acts:["fl","ri"],g:"flx",
   resumo:"A porção da frente do deltoide. Leva o braço para a frente e o gira para dentro. Fica muito exigida em supino, flexões e em quem passa o dia com os ombros arredondados.",
@@ -657,7 +657,7 @@ const X={
  supra:{nome:"Supraespinal",lat:"M. supraspinatus",acts:["ab"],g:"abd",
   resumo:M.sup.resumo,origem:M.sup.origem,insercao:M.sup.insercao,nervo:M.sup.nervo,acao:M.sup.acao,
   sinais:"Dificuldade de levar a mão às costas e dor ao dormir sobre o ombro. Costuma ser alongado com cuidado, porque o tendão é sensível.",
-  at:"Mão nas costas com apoio",passos:["Em pé, leve um braço para trás e apoie a mão na região lombar.","Com a outra mão, segure o pulso e leve o braço suavemente para o lado oposto, mantendo o cotovelo dobrado.","Mantenha o tronco ereto e o ombro relaxado."],sente:"No alto do ombro e na parte de trás, perto da escápula.",cuidado:"Se houver dor aguda ou sensação de pinçar na frente do ombro, reduza ou pare. O tendão do supraespinal é o mais sensível do ombro."},
+  at:"Mão nas costas com apoio",passos:["Em pé, leve um braço para trás e apoie a mão na região lombar.","Com a outra mão, segure o pulso e leve o braço suavemente para o lado oposto, mantendo o cotovelo dobrado.","Mantenha o tronco ereto e o ombro relaxado."],sente:"No alto do ombro e na parte de trás, perto da escápula.",cuidado:"Se houver dor aguda ou sensação de pinçar na frente do ombro, reduza ou pare. O tendão do supraespinal é o mais sensível do ombro. É um alongamento comum na prática, com pouca evidência direta de que atinja só o supraespinal."},
  infra:{nome:"Infraespinal",lat:"M. infraspinatus",acts:["re"],g:"rot",
   resumo:M.inf.resumo,origem:M.inf.origem,insercao:M.inf.insercao,nervo:M.inf.nervo,acao:M.inf.acao,
   sinais:"Limitação da rotação interna, por exemplo ao levar a mão ao meio das costas, e uma sensação de repuxar atrás do ombro.",
@@ -775,7 +775,7 @@ const ALONG_DE={del:["delant","dellat","delpos"],sup:["supra"],inf:["infra"],tmi
 function alongTab(k){
   const ids=(ALONG_DE[k]||[]).filter(i=>X[i]&&X[i].at),seen=new Set();
   return ids.filter(i=>!seen.has(X[i].at)&&seen.add(X[i].at)).map(i=>{const x=X[i];
-    return `<div class="alongIn"><div class="eyebrow">Alongamento${ids.length>1?" · "+x.nome:""}</div><h3>${x.at}</h3><ol class="steps">${x.passos.map(t=>`<li><span>${t}</span></li>`).join("")}</ol><div class="dose"><span>20–30 s · 2 a 4 repetições por lado</span></div><button type="button" class="btn3d" data-pose3d="${i}">▶ Ver no modelo 3D</button>${x.sente?`<p class="ac-sente1"><b>Você sente:</b> ${x.sente}</p>`:""}</div>`}).join("")||`<p class="lead-p">Este músculo não tem alongamento próprio no atlas.</p>`;
+    return `<div class="alongIn"><div class="eyebrow">Alongamento${ids.length>1?" · "+x.nome:""}</div><h3>${x.at}</h3><ol class="steps">${x.passos.map(t=>`<li><span>${t}</span></li>`).join("")}</ol><div class="dose"><span>15–30 s · 2 a 4 repetições por lado (30–60 s para pessoas mais velhas)</span></div><button type="button" class="btn3d" data-pose3d="${i}">▶ Ver no modelo 3D</button>${x.sente?`<p class="ac-sente1"><b>Você sente:</b> ${x.sente}</p>`:""}</div>`}).join("")||`<p class="lead-p">Este músculo não tem alongamento próprio no atlas.</p>`;
 }
 function renderPanelBase(){
   if(selX){renderPanelX(selX);return}
