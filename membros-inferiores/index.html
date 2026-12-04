@@ -457,7 +457,7 @@ section[id],#stageFig,#gdet{scroll-margin-top:calc(var(--rnav-h,52px) + 62px)}
     <h2>Alongamentos</h2>
     <p>Escolha um alongamento: 3 passos simples e a posição no modelo 3D.</p>
   </div>
-  <div class="note"><b>Como alongar:</b> mantenha cada posição por 20 a 30 segundos, repita de 2 a 4 vezes por lado e vá só até sentir um estiramento firme, sem dor. Dor aguda, formigamento ou queimação são sinais para reduzir a amplitude ou parar.</div>
+  <div class="note"><b>Como alongar:</b> mantenha cada posição por 20 a 30 segundos, repita de 2 a 4 vezes por lado e vá só até sentir um estiramento firme, sem dor. Dor aguda, formigamento ou queimação são sinais para reduzir a amplitude ou parar. Com prótese de quadril, siga a orientação do cirurgião: algumas posições (dobrar o quadril além de 90°, cruzar a perna além da linha do meio) podem ser proibidas.</div>
   <div class="seg vseg" id="vseg" role="group" aria-label="Ver por"><button type="button" data-v="along" aria-pressed="true">Por alongamento</button><button type="button" data-v="musc" aria-pressed="false">Por músculo</button></div>
   <div class="alongList" id="alongList"></div>
   <div id="muscView" hidden>
@@ -516,7 +516,7 @@ let modo="2d",selX=null;
 const BACK3D='<button class="lk back3d" data-back>↑ Voltar ao modelo 3D</button>';
 const M = {
   rf:{nome:"Reto femoral",latin:"M. rectus femoris",c:"var(--rf)",ct:"var(--rf-t)",camada:"Superficial",
-    resumo:"O único dos quatro que cruza também o quadril. Fusiforme, corre pelo centro da coxa e é o que mais aparece quando você levanta a perna estendida.",
+    resumo:"O único dos quatro que cruza também o quadril. Tem fibras em pluma (bipenado), corre pelo centro da coxa e é o que mais aparece quando você levanta a perna estendida.",
     origem:"Espinha ilíaca anteroinferior (EIAI) e sulco logo acima do acetábulo",
     insercao:"Base da patela pelo tendão do quadríceps; segue pelo ligamento patelar até a tuberosidade da tíbia",
     nervo:"Nervo femoral (L2–L4)",
@@ -544,9 +544,9 @@ const M = {
     nervo:"Nervo femoral (L2–L4)",
     acao:"Estende o joelho; as fibras oblíquas (VMO) estabilizam a patela medialmente",
     tags:["Fibras oblíquas (VMO)","Medial","Monoarticular"],
-    steps:["Apoie o joelho estendido e ache o canto de cima e de dentro da patela.","Suba cerca de quatro dedos e deslize a mão um pouco para dentro. Você chega à “gota” do VMO.","Estenda o joelho até o fim, sem sair do lugar: a gota fica dura. Ela trabalha forte nos últimos graus."],
+    steps:["Apoie o joelho estendido e ache o canto de cima e de dentro da patela.","Suba cerca de quatro dedos e deslize a mão um pouco para dentro. Você chega à “gota” do VMO.","Estenda o joelho até o fim, sem sair do lugar: a gota fica dura. Ela trabalha junto com o resto do quadríceps."],
     confirma:"Coloque o polegar na gota e faça uma extensão curta do joelho. Se o ventre se mexe sob o dedo, é o VMO.",
-    clinica:[["Atrofia rápida","Costuma perder volume cedo depois de derrame, dor ou cirurgia no joelho. Por isso aparece tanto na reabilitação."],["Dor femoropatelar e pós-LCA","Ganhar controle e força do VMO é meta frequente nesses quadros."],["Teste simples","Comparar o volume da gota entre os dois joelhos é um jeito rápido de notar assimetria."]],
+    clinica:[["Atrofia rápida","Costuma perder volume cedo depois de derrame, dor ou cirurgia no joelho. Por isso aparece tanto na reabilitação."],["Dor femoropatelar e pós-cirurgia do ligamento cruzado anterior","Ganhar controle e força do quadríceps, incluindo o VMO, é meta frequente nesses quadros."],["Teste simples","Comparar o volume da gota entre os dois joelhos é um jeito rápido de notar assimetria."]],
     pal:{x:55,y:200},line:"vm",quiz:"Forma a “gota” acima da patela, por dentro."},
   vi:{nome:"Vasto intermédio",latin:"M. vastus intermedius",c:"var(--vi)",ct:"var(--vi-t)",camada:"Profundo",
     resumo:"Fica escondido sob o reto femoral, colado ao fêmur. É o motor silencioso da extensão do joelho, difícil de sentir sozinho.",
@@ -744,19 +744,19 @@ const X={
   origem:"Face externa do ílio atrás da linha glútea posterior, sacro, cóccix e ligamento sacrotuberal",insercao:"Tuberosidade glútea do fêmur e trato iliotibial",nervo:"Nervo glúteo inferior (L5–S2)",acao:"Estende e gira lateralmente o quadril",
   sinais:"Encurtamento é raro. Quando existe, limita a flexão do quadril, por exemplo ao levar o joelho ao peito.",
   at:"Joelho ao peito",passos:["Deite de barriga para cima, com a cabeça apoiada.","Segure o joelho de uma perna e traga-o em direção ao peito ou ao ombro do lado oposto.","Mantenha a outra perna esticada no chão e o quadril colado ao colchonete."],sente:"No glúteo e no fundo do quadril.",cuidado:"Dor pinçando a frente do quadril indica que é preciso reduzir a amplitude."},
- isq:{nome:"Isquiotibiais",lat:"Bíceps femoral, semitendíneo e semimembranáceo",acts:["qe","jf"],g:"ext",pose:"ham_supine",
+ isq:{nome:"Isquiotibiais",lat:"M. biceps femoris, M. semitendinosus, M. semimembranosus",acts:["qe","jf"],g:"ext",pose:"ham_supine",
   resumo:"Três músculos da parte de trás da coxa. Cruzam o quadril e o joelho: estendem o quadril e dobram o joelho. São muito acometidos por distensões em corridas de velocidade.",
   origem:"Túber isquiático (a cabeça curta do bíceps femoral nasce na linha áspera)",insercao:"Cabeça da fíbula (bíceps femoral) e face medial da tíbia (semitendíneo e semimembranáceo)",nervo:"Nervo isquiático (L5–S2)",acao:"Estendem o quadril e flexionam o joelho",
   sinais:"Dificuldade de tocar os pés com os joelhos esticados e elevação passiva da perna reta abaixo de cerca de 80°. Ao sentar com as pernas esticadas, a pelve tende a rolar para trás.",
   at:"Perna elevada deitado",passos:["Deite de barriga para cima e eleve uma perna, segurando atrás da coxa ou com uma faixa no pé.","Estenda o joelho até sentir a parte de trás da coxa, sem tirar a outra perna do chão.","Mantenha o quadril no chão e a ponta do pé relaxada."],sente:"Atrás da coxa, do túber até perto do joelho.",cuidado:"Formigamento descendo pela perna sugere tensão do nervo: afrouxe e evite puxar o pé para cima."},
  admag:{nome:"Adutor magno",lat:"M. adductor magnus",acts:["ad","qe"],g:"add",pose:"side_lunge",
   resumo:"O maior adutor. A parte anterior aduz o quadril; a parte posterior se comporta como um isquiotibial e ajuda a estender o quadril.",
-  origem:"Ramo isquiopúbico e túber isquiático",insercao:"Linha áspera, linha supracondilar medial e tubérculo adutor do fêmur",nervo:"Nervo obturatório e nervo isquiático (parte posterior)",acao:"Aduz o quadril; a parte posterior ajuda a estender",
+  origem:"Ramo isquiopúbico e túber isquiático",insercao:"Linha áspera, linha supracondilar medial e tubérculo adutor do fêmur",nervo:"Nervo obturatório (L2–L4) na parte adutora; nervo isquiático, divisão tibial (L4), na parte posterior (isquiocondilar)",acao:"Aduz o quadril; a parte posterior ajuda a estender",
   sinais:"Dificuldade de afastar bem as pernas com o joelho esticado e desconforto na parte interna da coxa e perto da virilha.",
-  at:"Sentado com as pernas abertas",passos:["Sente no chão com as pernas abertas em V, com os joelhos esticados e as pontas dos pés para cima.","Incline o tronco à frente com a coluna alongada e apoie as mãos no chão, entre as pernas ou à frente.","Vá só até sentir a parte de dentro das coxas, sem curvar a lombar. Volte devagar."],sente:"Na parte interna da coxa esticada, desde a virilha.",cuidado:"Não deixe o joelho dobrado passar muito da ponta do pé."},
- ilio:{nome:"Iliopsoas",lat:"M. psoas maior + M. ilíaco",acts:["qf"],g:"flx",pose:"lunge",
+  at:"Sentado com as pernas abertas",passos:["Sente no chão com as pernas abertas em V, com os joelhos esticados e as pontas dos pés para cima.","Incline o tronco à frente com a coluna alongada e apoie as mãos no chão, entre as pernas ou à frente.","Vá só até sentir a parte de dentro das coxas, sem curvar a lombar. Volte devagar."],sente:"Na parte interna da coxa esticada, desde a virilha.",cuidado:"Mantenha os joelhos esticados, sem travar, e a lombar reta. Não force as pernas para longe: dor funda na virilha pede parar."},
+ ilio:{nome:"Iliopsoas",lat:"M. psoas major + M. iliacus (M. iliopsoas)",acts:["qf"],g:"flx",pose:"lunge",
   resumo:"O flexor mais forte do quadril. Liga a coluna lombar e a pelve ao fêmur, passando na frente da articulação do quadril.",
-  origem:"Ilíaco: fossa ilíaca. Psoas maior: corpos e processos transversos de T12 a L5",insercao:"Trocânter menor do fêmur",nervo:"Nervo femoral e ramos de L1–L3",acao:"Flexiona o quadril; o psoas também estabiliza a coluna lombar",
+  origem:"Ilíaco: fossa ilíaca. Psoas maior: laterais dos corpos de T12 a L5 (e discos entre eles) e processos transversos das vértebras lombares",insercao:"Trocânter menor do fêmur",nervo:"Nervo femoral e ramos de L1–L3",acao:"Flexiona o quadril; o psoas também estabiliza a coluna lombar",
   sinais:"Lombar muito arqueada em pé, dificuldade de estender o quadril ao caminhar e teste de Thomas com a coxa subindo da maca.",
   at:"Afundo ajoelhado",passos:["Ajoelhe com um joelho no chão (use almofada) e o outro pé à frente.","Contraia o abdômen e leve a pelve ligeiramente para trás, como se levasse o púbis ao umbigo.","Empurre o quadril para a frente com o tronco alto, até sentir a frente do quadril de trás."],sente:"Na frente do quadril e na virilha do lado de trás.",cuidado:"Se arquear a lombar, o alongamento sai do músculo certo. Diminua o passo."},
  rfe:{nome:"Reto femoral",lat:"M. rectus femoris",acts:["qf","je"],g:"flx",pose:"quad_stand",
@@ -765,7 +765,7 @@ const X={
   sinais:"Teste de Ely: com a pessoa de bruços, ao dobrar o joelho o quadril sobe da maca. Também limita a flexão do joelho em pé com o quadril estendido.",
   porque:"ele estende o joelho e flexiona o quadril, então alonga com o joelho flexionado e o quadril estendido.",
   at:"Quadríceps em pé",passos:["Em pé, dobre um joelho e segure o tornozelo com a mão do mesmo lado. Se perder o equilíbrio, apoie a outra mão na parede.","Mantenha os joelhos próximos e leve o quadril levemente à frente, com a coxa um pouco para trás (quadril em extensão), sem arquear a lombar.","Se não alcançar o pé, use uma toalha ou faixa."],sente:"Na frente da coxa, mais forte perto do quadril.",cuidado:"Com dor na frente do joelho, reduza a flexão e não puxe o calcanhar com força."},
- vastos:{nome:"Vastos",lat:"Lateral, medial e intermédio",acts:["je"],g:"ext",pose:"quad_stand",
+ vastos:{nome:"Vastos",lat:"M. vastus lateralis, M. vastus medialis, M. vastus intermedius",acts:["je"],g:"ext",pose:"quad_stand",
   resumo:"Os três vastos só cruzam o joelho. Fazem a maior parte da força de extensão em agachamentos, escadas e levantar da cadeira.",
   origem:"Fêmur: trocânter maior e linha áspera (lateral), linha áspera e linha supracondilar medial (medial), faces anterior e lateral do corpo (intermédio)",insercao:"Patela, tendão do quadríceps e tuberosidade da tíbia",nervo:"Nervo femoral (L2–L4)",acao:"Estendem o joelho; o VMO estabiliza a patela",
   sinais:"Limitação da flexão passiva do joelho, sensação de repuxar a frente da coxa ao agachar fundo e calcanhar que não chega ao glúteo.",
@@ -783,9 +783,9 @@ const X={
   at:"Cruzar e inclinar em pé",passos:["Em pé, cruze por trás a perna do lado que quer alongar.","Incline o tronco para o lado oposto, empurrando o quadril para o lado a alongar.","Eleve o braço do lado alongado para aumentar a sensação."],sente:"Na lateral do quadril, podendo descer pela lateral da coxa.",cuidado:"O trato iliotibial quase não se alonga. A sensação vem do tensor e dos músculos ligados a ele."},
  pect:{nome:"Pectíneo",lat:"M. pectineus",acts:["qf","ad"],g:"add",pose:"butterfly",
   resumo:"Músculo curto e plano da virilha, na fronteira entre flexores e adutores. Flexiona e aduz o quadril.",
-  origem:"Ramo superior do púbis (linha pectínea)",insercao:"Linha pectínea do fêmur",nervo:"Nervo femoral (algumas vezes também obturatório)",acao:"Flexiona e aduz o quadril",
+  origem:"Ramo superior do púbis (linha pectínea)",insercao:"Linha pectínea do fêmur",nervo:"Nervo femoral (L2–L3); a parte posterior às vezes recebe ramo do obturatório (L2–L4)",acao:"Flexiona e aduz o quadril",
   sinais:"Dor funda na virilha ao afastar a perna e dificuldade de abrir o quadril com o joelho dobrado.",
-  at:"Borboleta sentada",passos:["Sente com as plantas dos pés juntas, calcanhares a uma mão da virilha.","Deixe os joelhos caírem para os lados e segure os pés.","Mantenha a coluna alta e incline o tronco só até sentir a virilha."],sente:"No alto da parte interna da coxa e na virilha.",cuidado:"Não force os joelhos para baixo com as mãos."},
+  at:"Borboleta sentada",passos:["Sente com as plantas dos pés juntas, calcanhares a uma mão da virilha.","Deixe os joelhos caírem para os lados e segure os pés.","Mantenha a coluna alta e incline o tronco só até sentir a virilha."],sente:"No alto da parte interna da coxa e na virilha.",cuidado:"Não force os joelhos para baixo com as mãos. Dor aguda na virilha ou pinçamento na frente do quadril pedem parar."},
  adlong:{nome:"Adutor longo",lat:"M. adductor longus",acts:["ad"],g:"add",pose:"butterfly",
   resumo:"Forma o relevo interno da virilha. É um dos adutores mais lesionados em esportes que pedem mudança brusca de direção.",
   origem:"Corpo do púbis, abaixo da crista púbica",insercao:"Terço médio da linha áspera do fêmur",nervo:"Nervo obturatório (L2–L4)",acao:"Aduz o quadril",
@@ -797,7 +797,7 @@ const X={
   sinais:"Tensão profunda na parte alta e interna da coxa, muitas vezes junto com o adutor longo.",
   at:"Borboleta sentada",passos:["Sente com as plantas dos pés juntas.","Aproxime os pés do corpo até a virilha dar sinal de estiramento.","Mantenha a pelve neutra e os ombros relaxados."],sente:"Profundo na parte alta e interna da coxa.",cuidado:"Não balance os joelhos para cima e para baixo."},
  grac:{nome:"Grácil",lat:"M. gracilis",acts:["ad","jf"],g:"add",pose:"side_lunge",
-  resumo:"Adutor longo e fino que cruza também o joelho. Por ser biarticular, só alonga bem com o joelho esticado.",
+  resumo:"Adutor comprido e fino que cruza também o joelho. Por ser biarticular, só alonga bem com o joelho esticado.",
   origem:"Ramo inferior do púbis",insercao:"Face medial da tíbia (pata de ganso)",nervo:"Nervo obturatório (L2–L3)",acao:"Aduz o quadril e flexiona o joelho",
   sinais:"Repuxar na parte interna da coxa e do joelho ao abrir as pernas com o joelho esticado.",
   at:"Sentado com as pernas abertas",passos:["Sente no chão com as pernas bem abertas e os joelhos esticados, com as pontas dos pés para cima.","Mantenha o quadril encaixado no chão e incline o tronco à frente com a coluna alongada.","Leve as mãos à frente até sentir a parte interna da coxa esticada, sem forçar os joelhos."],sente:"Na parte interna da coxa, indo até perto do joelho.",cuidado:"Joelho esticado, mas sem travar: mantenha uma leve flexão se doer."},
@@ -805,11 +805,11 @@ const X={
   resumo:"Abdutor principal e estabilizador da pelve na marcha. Quando falha, a pelve cai para o lado da perna que está no ar.",
   origem:"Face externa do ílio, entre as linhas glúteas anterior e posterior",insercao:"Face lateral do trocânter maior",nervo:"Nervo glúteo superior (L4–S1)",acao:"Abduz o quadril; fibras anteriores giram medialmente, posteriores lateralmente",
   sinais:"Sensação de repuxar na lateral do quadril ao cruzar a perna sobre o corpo. Fraqueza gera a queda da pelve no apoio de um pé.",
-  at:"Cruzar e inclinar em pé",passos:["Em pé, cruze a perna do lado a alongar por trás.","Empurre o quadril desse lado para fora e incline o tronco para o lado oposto.","Variação deitada: cruze o joelho sobre o corpo, puxando-o com a mão do lado oposto."],sente:"Na lateral do quadril, acima do trocânter.",cuidado:"Dor pontual no trocânter pede reduzir a amplitude."},
+  at:"Cruzar e inclinar em pé",passos:["Em pé, cruze a perna do lado a alongar por trás.","Empurre o quadril desse lado para fora e incline o tronco para o lado oposto.","Variação deitada: cruze o joelho sobre o corpo, puxando-o com a mão do lado oposto."],sente:"Na lateral do quadril, acima do trocânter.",cuidado:"Dor pontual na lateral do quadril (trocânter), sobretudo ao deitar de lado, pede parar: cruzar a perna comprime os tendões dos glúteos."},
  glmin:{nome:"Glúteo mínimo",lat:"M. gluteus minimus",acts:["ab"],g:"abd",pose:"cross_lean",
   resumo:"Fica sob o glúteo médio e trabalha com ele. Abduz e gira medialmente o quadril, e estabiliza a cabeça do fêmur.",
   origem:"Face externa do ílio, entre as linhas glúteas anterior e inferior",insercao:"Face anterior do trocânter maior",nervo:"Nervo glúteo superior (L4–S1)",acao:"Abduz e gira medialmente o quadril",
-  sinais:"Desconforto profundo na lateral do quadril ao cruzar a perna e dor ao deitar sobre o lado.",
+  sinais:"Desconforto profundo na lateral do quadril ao cruzar a perna. Dor ao deitar sobre o lado também é típica de tendinopatia glútea, que não se resolve só com alongamento.",
   at:"Cruzar e inclinar em pé",passos:["Em pé, cruze a perna do lado a alongar por trás.","Mantenha a pelve alinhada e inclinar o tronco para o lado oposto.","Segure a respiração solta, sem prender o ar."],sente:"Fundo na lateral do quadril.",cuidado:"Dor aguda no trocânter pede parar."}
 };
 /* chaves únicas para a UI de grupos */
@@ -829,13 +829,13 @@ const CLIN={
  testes:[
   {id:"thomas",area:"Comprimento",nome:"Thomas modificado",sugere:"encurtamento dos flexores do quadril",
    como:"O paciente senta na ponta da maca e se deita para trás puxando um joelho ao peito, deixando a outra perna pendurada para fora. Observe a coxa e a perna que ficam penduradas.",
-   positivo:"A coxa não chega ao nível da maca (iliopsoas curto), o joelho estende (reto femoral curto) ou a coxa abre para fora (tensor da fáscia lata ou sartório).",alvo:["ilio","rfe","tfl","sart"]},
+   positivo:"A coxa não chega ao nível da maca (iliopsoas curto), o joelho fica menos dobrado do que o esperado (reto femoral curto) ou a coxa abre para fora (tensor da fáscia lata/trato iliotibial).",alvo:["ilio","rfe","tfl","sart"]},
   {id:"ely",area:"Comprimento",nome:"Ely (Duncan-Ely)",sugere:"encurtamento do reto femoral",
    como:"Paciente de bruços. O examinador dobra o joelho passivamente, levando o calcanhar em direção ao glúteo.",
    positivo:"O quadril se levanta da maca, ou a pelve inclina para a frente, antes de o calcanhar chegar ao glúteo.",nota:"Dor na frente da coxa ou do joelho pode ser outra coisa: anote onde ela aparece e compare com o outro lado.",alvo:["rfe"]},
-  {id:"ober",area:"Comprimento",nome:"Ober",sugere:"rigidez do tensor da fáscia lata e do trato iliotibial",
+  {id:"ober",area:"Comprimento",nome:"Ober",sugere:"rigidez da lateral do quadril (tensor da fáscia lata, glúteos e trato iliotibial)",
    como:"Deitado de lado, com a perna de baixo flexionada. O examinador abduz e estende o quadril da perna de cima, com o joelho flexionado, e solta a coxa.",
-   positivo:"A coxa não desce até a linha do corpo e fica elevada.",nota:"A interpretação é debatida: o teste reflete a rigidez do conjunto lateral do quadril, não só do trato iliotibial.",alvo:["tfl","glmed"]},
+   positivo:"A coxa não desce até a linha do corpo e fica elevada.",nota:"A interpretação é debatida: em estudo com cadáveres, o trato iliotibial não foi o que limitou o movimento. O teste reflete o conjunto lateral do quadril.",alvo:["tfl","glmed"]},
   {id:"slr",area:"Comprimento",nome:"Elevação da perna esticada / ângulo poplíteo",sugere:"encurtamento dos isquiotibiais",
    como:"Deitado de costas, o examinador eleva a perna com o joelho estendido (elevação da perna esticada) ou, com o quadril a 90°, estende o joelho até o limite (ângulo poplíteo).",
    positivo:"Amplitude menor do que a do outro lado e do que a referência (a elevação costuma chegar a 70°–90°), com sensação de repuxar atrás da coxa.",nota:"Se a dor desce pela perna com formigamento, pense em tensão neural lombar: pare e investigue.",alvo:["isq"]},
@@ -845,7 +845,7 @@ const CLIN={
   {id:"faber",area:"Quadril",nome:"Patrick (FABER)",sugere:"quadril, articulação sacroilíaca ou adutores e iliopsoas",
    como:"Deitado de costas, o tornozelo de um lado repousa sobre o joelho do outro (flexão, abdução e rotação externa). O examinador empurra o joelho suavemente para baixo.",
    positivo:"Dor na virilha, na frente da coxa ou na sacroilíaca, ou joelho que fica bem mais alto que o do outro lado.",alvo:["adlong","ilio"]},
-  {id:"fadir",area:"Quadril",nome:"FADIR",sugere:"impacto femoroacetabular ou lesão do lábio do acetábulo",
+  {id:"fadir",area:"Quadril",nome:"FADIR (flexão, adução e rotação interna)",sugere:"impacto femoroacetabular ou lesão do lábio do acetábulo",
    como:"Deitado de costas, quadril a 90° de flexão. O examinador leva a coxa para dentro (adução) e gira o quadril para dentro (rotação interna).",
    positivo:"Dor na virilha.",alvo:["ilio","rfe"]},
   {id:"patela",area:"Joelho",nome:"Apreensão patelar",sugere:"instabilidade da patela",
@@ -1294,7 +1294,7 @@ $("#modeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if
 document.querySelector(".snav").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(b){setMode(b.dataset.mode);document.getElementById("stageFig").scrollIntoView({behavior:(window.SUAVE||"smooth"),block:"start"})}});
 
 /* ---------- desafio e resumo: todos os músculos ---------- */
-Object.entries({"glmax": "O maior músculo do corpo e o extensor mais potente do quadril.", "glmed": "Estabiliza a pelve ao apoiar numa perna só; quando fraco, a pelve do outro lado cai (sinal de Trendelenburg).", "glmin": "O mais profundo dos glúteos, sob o glúteo médio; abduz o quadril.", "isq": "Três músculos atrás da coxa que estendem o quadril e dobram o joelho.", "ilio": "O principal flexor do quadril, formado pelo ilíaco e pelo psoas maior.", "sart": "O músculo mais longo do corpo; cruza a coxa na diagonal (posição “de alfaiate”).", "tfl": "Pequeno músculo da lateral do quadril que tensiona o trato iliotibial.", "pect": "Fica na frente da virilha, entre o iliopsoas e o adutor longo.", "adlong": "Forma o relevo interno da virilha e é um dos adutores mais lesionados em esportes de mudança de direção.", "adcurt": "O adutor mais curto, profundo ao pectíneo e ao adutor longo.", "admag": "O maior dos adutores; uma parte dele também estende o quadril.", "grac": "Adutor longo e fino da face interna da coxa; cruza também o joelho."}).forEach(([k,t])=>{X[k].quiz=t});
+Object.entries({"glmax": "O maior músculo do corpo e o extensor mais potente do quadril.", "glmed": "Estabiliza a pelve ao apoiar numa perna só; quando fraco, a pelve do outro lado cai (sinal de Trendelenburg).", "glmin": "O mais profundo dos glúteos, sob o glúteo médio; abduz o quadril.", "isq": "Três músculos atrás da coxa que estendem o quadril e dobram o joelho.", "ilio": "O principal flexor do quadril, formado pelo ilíaco e pelo psoas maior.", "sart": "O músculo mais longo do corpo; cruza a coxa na diagonal (posição “de alfaiate”).", "tfl": "Pequeno músculo da lateral do quadril que tensiona o trato iliotibial.", "pect": "Fica na frente da virilha, entre o iliopsoas e o adutor longo.", "adlong": "Forma o relevo interno da virilha e é um dos adutores mais lesionados em esportes de mudança de direção.", "adcurt": "O adutor mais curto, profundo ao pectíneo e ao adutor longo.", "admag": "O maior dos adutores; uma parte dele também estende o quadril.", "grac": "Adutor comprido e fino da face interna da coxa; cruza também o joelho."}).forEach(([k,t])=>{X[k].quiz=t});
 const TODOS=[...ORDER.map(k=>({id:k,nome:M[k].nome,lat:M[k].latin,cor:`var(--${k})`,origem:M[k].origem,insercao:M[k].insercao,nervo:M[k].nervo,acao:M[k].acao,quiz:M[k].quiz})),
   ...["glmax","glmed","glmin","ilio","isq","sart","tfl","adlong","adcurt","admag","pect","grac"].map(k=>({id:k,nome:X[k].nome,lat:X[k].lat,cor:`var(--${k})`,origem:X[k].origem,insercao:X[k].insercao,nervo:X[k].nervo,acao:X[k].acao,quiz:X[k].quiz}))];
 function abrirItem(id){

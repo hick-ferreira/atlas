@@ -19,11 +19,11 @@
   const LEG=[
     ["fl","Quadril","Flexão","Extensão",120,30,"Levantar a coxa à frente ↔ levá-la para trás."],
     ["ab","Quadril","Abdução","Adução",45,30,"Abrir a perna de lado ↔ trazê-la para o centro."],
-    ["rt","Quadril","Rotação externa","Rotação interna",45,45,"Medida com o joelho a 90°: pé para dentro ↔ pé para fora (a coxa gira ao contrário)."],
+    ["rt","Quadril","Rotação externa","Rotação interna",45,45,"Medida com o joelho a 90°: na rotação externa o pé vai para dentro; na rotação interna, para fora (a coxa gira no sentido contrário ao do pé)."],
     ["jo","Joelho","Flexão","",135,0,"Dobrar o joelho (calcanhar em direção ao glúteo)."]];
   const MUSC={
     braco:{fl:["Flexão do ombro: deltoide anterior, peitoral maior (parte clavicular), coracobraquial e bíceps.","Extensão do ombro: deltoide posterior, latíssimo do dorso, redondo maior e cabeça longa do tríceps."],
-      ab:["Abdução: o supraespinal começa (até ~15°) e o deltoide médio continua; acima de 90° o trapézio e o serrátil giram a escápula.","Adução: peitoral maior, latíssimo do dorso e redondo maior."],
+      ab:["Abdução: o supraespinal começa (até ~15°) e o deltoide lateral continua; ao longo de todo o movimento o trapézio e o serrátil giram a escápula para cima.","Adução: peitoral maior, latíssimo do dorso e redondo maior."],
       hz:["Adução horizontal: peitoral maior e deltoide anterior.","Abdução horizontal: deltoide posterior, infraespinal e redondo menor."],
       rt:["Rotação externa: infraespinal e redondo menor.","Rotação interna: subescapular, peitoral maior, latíssimo do dorso e redondo maior."],
       co:["Flexão do cotovelo: bíceps, braquial e braquiorradial.",""],
@@ -31,7 +31,7 @@
     perna:{fl:["Flexão do quadril: iliopsoas, reto femoral e sartório.","Extensão do quadril: glúteo máximo e isquiotibiais."],
       ab:["Abdução: glúteo médio, glúteo mínimo e tensor da fáscia lata.","Adução: adutores (longo, curto e magno), pectíneo e grácil."],
       rt:["Rotação externa: glúteo máximo e rotadores profundos do quadril.","Rotação interna: glúteo mínimo, fibras anteriores do glúteo médio e tensor da fáscia lata."],
-      jo:["Flexão do joelho: isquiotibiais (o quadríceps controla a volta).",""]}};
+      jo:["Flexão do joelho: isquiotibiais, com ajuda do grácil, do sartório e da panturrilha (gastrocnêmio); o quadríceps controla a volta.",""]}};
   /* câmera por movimento: movimentos no plano sagital (frente/trás) ficam melhores vistos de lado */
   const AZ={braco:{fl:-70,ab:0,hz:-70,rt:0,co:-70,pr:-70},perna:{fl:-80,ab:0,rt:0,jo:-80}};
   function espec(modo,s){
